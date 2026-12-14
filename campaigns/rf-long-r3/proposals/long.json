@@ -1,0 +1,39 @@
+{
+ "hypothesis": {
+  "text": "rf-r3's confirmed result survives 4x the training (10000 steps): cfo_rot vs cfo_rot_wrong and cfo_rot vs cfo_emb both stay negative.",
+  "predicate": "mean('cfo_rot vs cfo_rot_wrong') < 0 and q('cfo_rot vs cfo_rot_wrong') < 0.05 and mean('cfo_rot vs cfo_emb') < 0 and q('cfo_rot vs cfo_emb') < 0.05"
+ },
+ "arms": {
+  "cfo_rot": "../specs/cfo_rot.json",
+  "cfo_rot_wrong": "../specs/cfo_rot_wrong.json",
+  "cfo_emb": "../specs/cfo_emb.json"
+ },
+ "contrasts": [
+  {
+   "a": "cfo_rot",
+   "b": "cfo_rot_wrong",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "cfo_rot vs cfo_rot_wrong"
+  },
+  {
+   "a": "cfo_rot",
+   "b": "cfo_emb",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "cfo_rot vs cfo_emb"
+  }
+ ],
+ "seeds": [
+  30,
+  31,
+  32,
+  33,
+  34
+ ],
+ "floor": "declared",
+ "parent": null,
+ "notes": "The size matters as much as the sign: compare each mean with the 2,500-step confirmation (r1: -45.4 and -5.2; r3: -23.3 and -8.2 millinats)."
+}

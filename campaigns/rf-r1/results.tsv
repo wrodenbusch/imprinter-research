@@ -1,0 +1,2 @@
+family_id	commit	verdict	mean	q	status	description
+20c2071638eb	b18a4b6	True	-0.00517	1.02e-06	complete	Symbol timing splits into two real halves. RELATIVE: one rotary plane at the symbol period on the token index beats a matched-cost meaningless period (7). ABSOLUTE: the true per-record timing phase as an 8-row table beats its within-record shuffled twin -- unlike DNA, where the absolute table was null, because here centre and transition samples genuinely differ (0.06 nats of marginal information, measured on the pack).

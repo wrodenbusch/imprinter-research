@@ -1,0 +1,153 @@
+{
+ "adopt_schedule": false,
+ "agent_readable": true,
+ "allowed_backbones": [
+  "imprinter_extensions.progen:progen2_tuned"
+ ],
+ "allowed_statistics": [
+  "imprinter.stats.paired:paired_t"
+ ],
+ "budget_gpu_hours": 20.0,
+ "component_root": "",
+ "corpus": {
+  "block_size": 500,
+  "eot": 20,
+  "files": {
+   "pack/burial.npy": "sha256:faabdbef7e9cd039082eb50cc368b4e5469026beb0672a33d59cdc50db027f7c",
+   "pack/coords.npy": "sha256:40c119d83d3ed78c0c0b8424753af7ac314b98e01c94e4e24b8391e4987f4e33",
+   "pack/dihedral.npy": "sha256:ad9806973430b9d82002929a31d93ff0a716b888dd2833241c7a9fc44ac2bb74",
+   "pack/meta.json": "sha256:f010f1d456c6c31128224ee69f6b473871586d2aa19ae59a2ac3471e7730a562",
+   "pack/resolved.npy": "sha256:ec012f4a78d40a3b9499d4f0045369b437059e4d86cec55a0dd11dab52ee2218",
+   "pack/sse_class.npy": "sha256:cda35321038382990c0e213aee74245b68823f95d965196fd2ae4e8af5323969",
+   "pack/sse_elem.npy": "sha256:937a96272fecbe3f64f3939e1742bfca790578d1dcc5c4d001dcb1ff0b7da40a",
+   "pack/sse_off.npy": "sha256:61bbd45199f1598a452b37a9fd7ea6c591acc5423a31ab71cb5022575b88d58f",
+   "pack/tok_off.npy": "sha256:0b06edf30f84a7517d5ef82634a7296993fa7d6d6024ba2f31ebc82087c53183",
+   "pack/tokens.npy": "sha256:6f2972f55328579eda9d75964d9e18c36306114ca9364e61974f06f011b884cd"
+  },
+  "format": "imprinter_extensions.cath:cath_pack",
+  "name": "cath42",
+  "pack": "/mnt/ai/imprinter/cache/data/368e9616bbc8e0df",
+  "render": "residues",
+  "source": "hf://datasets/cctien/protein_backbone_cath_4.2@97b8595ae231b564d24d6c33180116f31d351628",
+  "source_files": {
+   "data/test-00000-of-00001.parquet": "sha256:b7574a7fbf3c360cc0819e0c4f4e76322ba62d243896f68576b7e7d011e32268",
+   "data/train-00000-of-00002.parquet": "sha256:892c94ad142758d994f384edc49fe2d8145a2541527ab41b825352103592ec15",
+   "data/train-00001-of-00002.parquet": "sha256:ae05a73c933bc550cac008c6ab742dfbf85dd16384f0e791cd6778786544b408",
+   "data/validation-00000-of-00001.parquet": "sha256:76f25308ca3eb8ba6cc035fb93e7367a1f370bf6b060b827e1c084334b436cb3"
+  },
+  "structure": "/mnt/ai/imprinter/cache/data/368e9616bbc8e0df",
+  "vocab_size": 21
+ },
+ "data_licence": {
+  "attribution": "CATH 4.2 (CATH team, UCL; CC BY 4.0, https://www.cathdb.info). Split of Ingraham et al. 2019, 'Generative models for graph-based protein design' (MIT; notice in LICENSE-chain_set_splits.txt). Hub copy: cctien/protein_backbone_cath_4.2.",
+  "redistributable": true,
+  "spdx": "CC-BY-4.0",
+  "tags": [
+   "protein",
+   "inverse-folding",
+   "cath"
+  ]
+ },
+ "data_source": "hf://datasets/cctien/protein_backbone_cath_4.2@97b8595ae231b564d24d6c33180116f31d351628",
+ "device": "cuda",
+ "floors": {
+  "declared": 0.01
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 1024,
+  "n_head": 16,
+  "n_layer": 12
+ },
+ "hours_by_site": {},
+ "hours_per_run": 1.5,
+ "leak_canary": {
+  "bins": 24,
+  "gain_margin": 0.01,
+  "gain_ratio": 1.5,
+  "hi": 3.141592653589793,
+  "lo": -3.141592653589793,
+  "max_acc": 0.9,
+  "reference": {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [
+     1,
+     2
+    ],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": true,
+    "offset_on": null,
+    "period": 6.283185307179586,
+    "planes": 2,
+    "presence": false,
+    "spectrum": "harmonic"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "field",
+    "params": {
+     "name": "dihedral",
+     "shift": 1
+    },
+    "version": 1
+   },
+   "inject": null,
+   "kind": "cyclic",
+   "name": "dihedral",
+   "provenance": "declared",
+   "range": null,
+   "site": "rotary",
+   "why": "",
+   "width": 2
+  }
+ },
+ "ledger_chained": true,
+ "name": "protein-r3-claude",
+ "notes": "ROUND 3 (claude, one card). SEARCH: test split never evaluated. Method: docs/AUTORESEARCH-PROTOCOL.md -- read outward (this problem, then the same mechanism in other fields, then first principles), propose 10-20 candidates, screen at 2-3 seeds with runs truncated, treat UNCLEAR as its own outcome meaning add seeds, and confirm once on fresh seeds. Backbone: ProGen2-small fine-tuned end to end (BSD-3-Clause weights, pinned by revision). lr 3e-5 measured. Floor declared 0.01 (no pooled spread yet for this model and schedule).",
+ "root": "/mnt/ai/imprinter/runs/protein-r3-claude",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 50,
+  "eval_records": 608,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 3e-05,
+  "lr_decay_iters": 2000,
+  "lr_smoked": true,
+  "max_iters": 2000,
+  "micro_batch": 32,
+  "min_lr": 3e-06,
+  "records_per_step": 128,
+  "token_budget": 8192,
+  "warmup_iters": 100,
+  "weight_decay": 0.1
+ },
+ "seeds_available": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "single_family": false
+}

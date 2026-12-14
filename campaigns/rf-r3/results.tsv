@@ -1,0 +1,3 @@
+family_id	commit	verdict	mean	q	status	description
+86a1ab9f47d7	b18a4b6				refused	A carrier frequency offset is physically a rotation, so delivering it as one rotary plane whose angle is the accumulated offset phase beats the same ramp at another record's offset, AND beats the same offset delivered as an absolute per-record table.
+632609a3bb0e	b18a4b6	True	-0.02198	1.4e-08	complete	A carrier frequency offset is physically a rotation, so delivering it as one rotary plane whose angle is the accumulated offset phase beats the same ramp at another record's offset, AND beats the same offset delivered as an absolute per-record table.

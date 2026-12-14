@@ -1,0 +1,86 @@
+{
+ "hypothesis": {
+  "text": "Round 1's absolute-timing gain survives estimation: a causal Oerder-Meyr estimate of the symbol phase (held-out exact accuracy 0.42 over SNR 0-20 dB), used in training and evaluation, beats its own within-record shuffle. Secondary, not in the predicate: how much of the true phase's gain the estimate keeps, whether it beats the free relative plane, and (post hoc, per-record losses by SNR) the SNR below which it stops helping.",
+  "predicate": "mean('phase_est vs phase_est_shuf') < 0 and q('phase_est vs phase_est_shuf') < 0.05"
+ },
+ "arms": {
+  "seq": "../specs/seq.json",
+  "phase_true": "../specs/phase_true.json",
+  "phase_est": "../specs/phase_est.json",
+  "phase_est_shuf": "../specs/phase_est_shuf.json",
+  "p8_rot": "../specs/p8_rot.json"
+ },
+ "contrasts": [
+  {
+   "a": "phase_est",
+   "b": "phase_est_shuf",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "phase_est vs phase_est_shuf"
+  },
+  {
+   "a": "phase_true",
+   "b": "phase_est",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "phase_true vs phase_est"
+  },
+  {
+   "a": "phase_est",
+   "b": "p8_rot",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "phase_est vs p8_rot"
+  },
+  {
+   "a": "phase_true",
+   "b": "seq",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "phase_true vs seq"
+  },
+  {
+   "a": "phase_est",
+   "b": "seq",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "phase_est vs seq"
+  },
+  {
+   "a": "phase_est_shuf",
+   "b": "seq",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "phase_est_shuf vs seq"
+  },
+  {
+   "a": "p8_rot",
+   "b": "seq",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "p8_rot vs seq"
+  }
+ ],
+ "seeds": [
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "floor": "declared",
+ "parent": null,
+ "notes": "Floor 0.0013 is round 1's measured paired sd (5-20 dB pack); this pack reaches 0 dB. Gated on round 1's absolute half, which held (phase_emb vs shuffle -43 millinats, 10/10)."
+}

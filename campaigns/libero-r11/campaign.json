@@ -1,0 +1,92 @@
+{
+ "adopt_schedule": false,
+ "agent_readable": true,
+ "allowed_backbones": [
+  "imprinter.model:gpt"
+ ],
+ "allowed_statistics": [
+  "imprinter.stats.paired:paired_t"
+ ],
+ "budget_gpu_hours": 60.0,
+ "component_root": "",
+ "corpus": {
+  "block_size": 150,
+  "continuous_dim": 768,
+  "continuous_id": 320,
+  "eot": 321,
+  "files": {},
+  "format": "imprinter_extensions.libero:libero_pack",
+  "n_classes": 0,
+  "name": "libero_spatial",
+  "pack": "/mnt/ai/imprinter/packs/libero_spatial",
+  "render": "libero_patches",
+  "scored_ids": [
+   0,
+   256
+  ],
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/libero_spatial",
+  "vocab_size": 322
+ },
+ "data_licence": {
+  "attribution": "LIBERO (Liu et al., 2023), suite libero_spatial, MIT licence. Demonstrations as distributed with the libero package.",
+  "redistributable": false,
+  "spdx": "MIT",
+  "tags": [
+   "robotics",
+   "manipulation",
+   "vla",
+   "libero"
+  ]
+ },
+ "data_source": "private",
+ "device": "cuda",
+ "floors": {
+  "declared": 0.01
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "hours_by_site": {},
+ "hours_per_run": 0.4,
+ "leak_canary": {},
+ "ledger_chained": true,
+ "name": "libero-r11",
+ "notes": "SEARCH: test split never evaluated. ROUND 11 (LIBERO) -- THE THREE BLOCK COORDINATES AS ROTATIONS, NOT TABLES. Round 8 tested which-camera, which-modality and which-action-dimension as learned TABLES and all three made the model WORSE: +0.0123, +0.0242, +0.0325 nats. A table says 'I am the wrist view'. A rotation says 'are you and I the same view', which is the question a patch actually has when attending to another patch -- and it is the form these three naturally take, since the field encodes all three implicitly through ORDERING, which is itself relational. WHY THIS ROUND IS CLEANER THAN 8 AND 9: a fixed rotation adds ZERO trainable parameters (the whole five-coordinate arm costs 5, against 6,144-24,576 for an embed arm), so there is no capacity confound and nothing for a mismatched shuffled control to undermine -- which is the defect that broke round 9. KNOWN PROBLEMS ON THIS CORPUS, both measured: nothing in round 9's family separated after Benjamini-Hochberg over seven contrasts (smallest q 0.38), and the baseline peaks at its FINAL step in 3 of 5 seeds, so it has not converged and every arm's gain is inflated against it. Treat a longer schedule as the first thing to fix, not an afterthought: 6,000 steps is about 80 seconds of GPU per 1,000 at 101 ms a step on a free card. A period rotation imposes a CYCLIC metric: action dimension 6 becomes adjacent to dimension 0. For 'same or not same' that is harmless; if ordering among the values matters it is not, and that is a real limitation of this encoding rather than a detail. Only the 7 action positions are scored, so val_nats_tok is nats per predicted ACTION token. Splits are by EPISODE. Coordinates are read at shift=0 because they describe the record's LAYOUT, which is a property of the position itself. presence=False on every rotary coordinate: with learned=False the presence term costs SIX TIMES the step time and changes the loss by nothing (596 ms against 98, identical to four decimals).",
+ "root": "/mnt/ai/imprinter/runs/libero-r11",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 200,
+  "eval_records": 2048,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0006,
+  "lr_decay_iters": 12000,
+  "lr_smoked": true,
+  "max_iters": 12000,
+  "micro_batch": 32,
+  "min_lr": 6e-05,
+  "records_per_step": 32,
+  "token_budget": 8192,
+  "warmup_iters": 200,
+  "weight_decay": 0.1
+ },
+ "seeds_available": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "single_family": false
+}

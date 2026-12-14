@@ -1,0 +1,2 @@
+family_id	commit	verdict	mean	q	status	description
+441e82b19f3e	-	True	-0.00691	0.000104	complete	Reproduction of topos: on the Python AST pack, tree depth on 2 rotary planes beside 16 sequence planes lowers validation loss against sequence alone (topos: -0.0076304 nats/token, 5/5, paper Table 2).

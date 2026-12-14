@@ -1,0 +1,35 @@
+{
+ "hypothesis": {
+  "text": "Reference: with the known carrier offset removed before quantising, the offset rotation has nothing left to align, so the rotary plane adds nothing over position alone. Fresh seeds 50-59, test split, best validation. Losses are compared with rf-phase-cfo by seed, outside the harness.",
+  "predicate": "q('cfo_rot vs seq') >= 0.05"
+ },
+ "arms": {
+  "seq": "../specs/seq.json",
+  "cfo_rot": "../specs/cfo_rot.json"
+ },
+ "contrasts": [
+  {
+   "a": "cfo_rot",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "cfo_rot vs seq"
+  }
+ ],
+ "seeds": [
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59
+ ],
+ "floor": "declared",
+ "parent": null,
+ "notes": "Phase-route test; see campaigns/rf/make_rf_phase.py."
+}

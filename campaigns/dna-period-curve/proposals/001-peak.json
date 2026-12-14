@@ -1,0 +1,30 @@
+{
+ "hypothesis": {
+  "text": "Period curve, family 1 of the round: where is the peak? One fixed rotary plane at period 2, 3, 3.5, 5 or 7 is added to a position-only baseline (16 geometric planes, base 10000, fastest period 6.283 -- so every period here except 7 is novel frequency content and 7 sits 11.4% above the fastest existing plane). A single plane at period k contributes to q.k only through cos(2*pi*(i-j)/k) and sin(2*pi*(i-j)/k), so each arm is fully described by the partition of lags its kernel distinguishes. Periods 2 and 3 are the only two arms whose kernel is a clean two-level indicator at full contrast -- 'same parity' and 'same codon phase' -- matched in levels, contrast and novelty, one biologically meaningful and one not, which makes p3 vs p2 the sharpest specificity contrast in the set. Periods 3.5 and 7 induce the IDENTICAL partition of lags (3.5 is the second harmonic of 1/7), so any difference between them is about angular rate or about redundancy with the baseline's own 6.283 plane, and cannot be about lag-mod-7 information. Three seeds resolve period 3's expected effect (~0.0025, three times the three-seed MDE of 0.00075) and cannot resolve a coprime arm at 0.0003-0.0005; a coprime arm below resolution here is recorded as UNRESOLVED, not as zero, and family 2 buys the seeds. This is a screen and carries no finding.",
+  "predicate": "mean('p3 vs base') < 0 and q('p3 vs base') < 0.05 and mean('p3 vs p5') < 0 and mean('p3 vs p7') < 0"
+ },
+ "arms": {
+  "base": "../specs/base.json",
+  "p2": "../specs/p2.json",
+  "p3": "../specs/p3.json",
+  "p3_5": "../specs/p3_5.json",
+  "p5": "../specs/p5.json",
+  "p7": "../specs/p7.json"
+ },
+ "contrasts": [
+  {"a": "p3",   "b": "base", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p3 vs base"},
+  {"a": "p2",   "b": "base", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p2 vs base"},
+  {"a": "p3_5", "b": "base", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p3_5 vs base"},
+  {"a": "p5",   "b": "base", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p5 vs base"},
+  {"a": "p7",   "b": "base", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p7 vs base"},
+  {"a": "p3",   "b": "p2",   "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p3 vs p2"},
+  {"a": "p3",   "b": "p3_5", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p3 vs p3_5"},
+  {"a": "p3",   "b": "p5",   "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p3 vs p5"},
+  {"a": "p3",   "b": "p7",   "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p3 vs p7"},
+  {"a": "p3_5", "b": "p7",   "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p3_5 vs p7"}
+ ],
+ "seeds": [0, 1, 2],
+ "floor": "pooled:dna_coding",
+ "parent": null,
+ "notes": "Family 1 of the dna-period-curve round. Composition is the brief's named first family; the contrast set adds 'p3 vs p2' (the geometry-matched indicator control) and 'p3_5 vs p7' (same lag partition, different harmonic and different redundancy) for the reasons in notes.md Stage 3. No shuffled twin per period: these arms have learned=False and no trainable parameters, and all nine of round 6's shuffled controls were null between -0.00033 and +0.00023 against floors of 0.00056-0.00074, so capacity is already ruled out on this corpus. p6 and p12 are deliberately not run at all: their periods are within 5-7% of planes the baseline already carries, so a null there is uninformative and a gain uninterpretable. Reading rule: best validation milestone, matching the rule the pinned floor was measured under. The Benjamini-Hochberg correction spans ten contrasts, so at three seeds 'p3 vs base' needs p around 0.005 to clear q<0.05 -- marginal by degrees of freedom, not by effect size."
+}

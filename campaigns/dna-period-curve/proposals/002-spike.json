@@ -1,0 +1,35 @@
+{
+ "hypothesis": {
+  "text": "Period curve, family 2: is the peak at 3 a sharp spike? Family 1 (89e26682b81e, 3 seeds) found period 3 at -0.00167 (t -7.59, q 0.046) and every other period below resolution, three of four the wrong sign -- including p2, the geometry-matched twin of p3 (the only other arm whose kernel is a clean two-level indicator at full contrast, 'same parity' rather than 'same codon phase', same novelty, same zero trainable parameters), at -0.00014. That kills the only live rival, 'a short two-level relative-position indicator helps'. Family 2 does two things three seeds could not. It buys resolution on a conclusion that is now a NEGATIVE about five periods: at three seeds the MDE is 0.00075, twice the effects being claimed absent, and 'p3 vs p2' -- the contrast the whole specificity claim rests on -- has q 0.0582, a miss. And it fills the two missing points next to the peak: p2_5 at -0.5 and p4 at +1, where family 1 sampled only -1, +0.5, +2 and +4. p2_5 is NOT run as the angular-rate test it was proposed as; family 1 withdrew that question, because p3_5 is +0.00029 at this schedule and there is no rate effect left to explain. The 2,500-step 'broad hump' was a short-schedule artefact: read at step 2,500 these same runs reproduce round 6 (p3 -0.00244 vs -0.00247, p3_5 -0.00116 vs -0.00075) and both effects then decay, p3 retaining 70% of its peak and p3_5 none.",
+  "predicate": "mean('p3 vs base') < 0 and q('p3 vs base') < 0.05 and won('p3 vs base') >= 4 and mean('p3 vs p2') < 0 and q('p3 vs p2') < 0.05 and mean('p2 vs base') > -0.0005 and mean('p2_5 vs base') > -0.0005 and mean('p3_5 vs base') > -0.0005 and mean('p4 vs base') > -0.0005 and mean('p5 vs base') > -0.0005 and mean('p7 vs base') > -0.0005"
+ },
+ "arms": {
+  "base": "../specs/base.json",
+  "p2": "../specs/p2.json",
+  "p2_5": "../specs/p2_5.json",
+  "p3": "../specs/p3.json",
+  "p3_5": "../specs/p3_5.json",
+  "p4": "../specs/p4.json",
+  "p5": "../specs/p5.json",
+  "p7": "../specs/p7.json"
+ },
+ "contrasts": [
+  {"a": "p2",   "b": "base", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p2 vs base"},
+  {"a": "p2_5", "b": "base", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p2_5 vs base"},
+  {"a": "p3",   "b": "base", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p3 vs base"},
+  {"a": "p3_5", "b": "base", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p3_5 vs base"},
+  {"a": "p4",   "b": "base", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p4 vs base"},
+  {"a": "p5",   "b": "base", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p5 vs base"},
+  {"a": "p7",   "b": "base", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p7 vs base"},
+  {"a": "p3",   "b": "p2",   "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p3 vs p2"},
+  {"a": "p3",   "b": "p2_5", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p3 vs p2_5"},
+  {"a": "p3",   "b": "p3_5", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p3 vs p3_5"},
+  {"a": "p3",   "b": "p4",   "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p3 vs p4"},
+  {"a": "p3",   "b": "p5",   "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p3 vs p5"},
+  {"a": "p3",   "b": "p7",   "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "p3 vs p7"}
+ ],
+ "seeds": [0, 1, 2, 3, 4],
+ "floor": "pooled:dna_coding",
+ "parent": "89e26682b81e",
+ "notes": "Child of 89e26682b81e. Twelve of the 22 new runs are seeds 3 and 4 of family 1's six arms, which the harness reuses by (arm_id, seed); p2_5 and p4 are new arms needing all five seeds. 4.4 GPU-hours against 20.4 remaining. p6 and p12 remain unrun on the reason recorded before any result was read -- their periods are within 5-7% of planes the baseline already carries (computed: the 16 geometric planes sit at 6.283, 11.173, 19.869, ...), so a null there is uninformative and a gain uninterpretable; 3 turning out to peak does not make a confounded arm interpretable. The schedule family the operator raised as an alternative is not proposable: max_iters and lr_decay_iters are pinned campaign-wide and check_arm refuses a deviating arm, so only the operator can repin. The equivalence bound of -0.0005 in the predicate is about 30% of p3's 6,000-step effect and sits above the five-seed MDE, so it is a bound this design can test rather than a bound it must fail. Reading rule unchanged: best validation milestone, the rule the pinned floor was measured under."
+}

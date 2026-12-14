@@ -1,0 +1,57 @@
+{
+ "backbone": "imprinter_extensions.qwen2:qwen2_lora",
+ "coordinates": [],
+ "corpus": {
+  "block_size": 320,
+  "continuous_dim": 2176,
+  "continuous_id": 151921,
+  "eot": 151922,
+  "files": {},
+  "format": null,
+  "n_classes": 0,
+  "name": "minivla_libero_90",
+  "pack": "/mnt/ai/imprinter/packs/minivla_libero90",
+  "render": "minivla_dinosiglip",
+  "scored_ids": [
+   151665,
+   151921
+  ],
+  "scored_span": null,
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/minivla_libero90",
+  "vocab_size": 151936
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 896,
+  "n_head": 14,
+  "n_layer": 24
+ },
+ "name": "libero_r10_base",
+ "notes": "",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 200,
+  "eval_records": 1024,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0002,
+  "lr_decay_iters": 4000,
+  "lr_smoked": true,
+  "max_iters": 4000,
+  "micro_batch": 2,
+  "min_lr": 2e-05,
+  "records_per_step": 8,
+  "token_budget": 2472,
+  "warmup_iters": 80,
+  "weight_decay": 0.0
+ },
+ "task": "read"
+}

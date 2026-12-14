@@ -1,0 +1,86 @@
+{
+ "adopt_schedule": false,
+ "agent_readable": true,
+ "allowed_backbones": [
+  "imprinter.model:gpt"
+ ],
+ "allowed_statistics": [
+  "imprinter.stats.paired:paired_t"
+ ],
+ "budget_gpu_hours": 12.0,
+ "component_root": "",
+ "corpus": {
+  "block_size": 2560,
+  "eot": 47,
+  "files": {},
+  "format": "imprinter_extensions.chorale:chorale_pack",
+  "name": "jsb16",
+  "pack": "/mnt/ai/imprinter/packs/jsb16",
+  "render": "voice-steps",
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/jsb16",
+  "vocab_size": 48
+ },
+ "data_licence": {
+  "attribution": "J. S. Bach, public domain. Encoding: JSB-Chorales-dataset (github.com/czhuang/JSB-Chorales-dataset), no licence stated; the Boulanger-Lewandowski split. Terms of the encoding UNVERIFIED, so the data is not redistributed.",
+  "redistributable": false,
+  "spdx": "other",
+  "tags": [
+   "music",
+   "symbolic-music",
+   "chorales"
+  ]
+ },
+ "data_source": "private",
+ "device": "cuda",
+ "floors": {
+  "declared": 0.01
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "hours_by_site": {
+  "logit_bias": 0.55
+ },
+ "hours_per_run": 0.08,
+ "leak_canary": {},
+ "ledger_chained": true,
+ "name": "chorale-jsb-calib",
+ "notes": "CALIBRATION against Music Transformer Table 2. Reported, gated on nothing; the test split IS evaluated here because the paper's numbers are what it is compared against. JSB Chorales, step-major over four voices (token 4t+v is voice v at step t). Data NOT redistributable (encoding terms UNVERIFIED): publish refuses to upload it. Floor declared 0.01 (no pooled spread yet for this corpus; replace it with a pooled floor once the calibration family has run).",
+ "root": "/mnt/ai/imprinter/runs/chorale-jsb-calib",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 100,
+  "eval_records": 76,
+  "eval_test_records": 77,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0008,
+  "lr_decay_iters": 2500,
+  "lr_smoked": true,
+  "max_iters": 2500,
+  "micro_batch": 8,
+  "min_lr": 8e-05,
+  "records_per_step": 8,
+  "token_budget": 8192,
+  "warmup_iters": 100,
+  "weight_decay": 0.1
+ },
+ "seeds_available": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "single_family": false
+}

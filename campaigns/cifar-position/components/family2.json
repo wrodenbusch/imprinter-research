@@ -1,0 +1,39 @@
+{
+ "hypothesis": {
+  "text": "cifar-position family 2, the CAPACITY CONTROL for the one arm of this round that carries trainable weights. `abs_grid` adds the pixel's row and column as two learned 32-row zero-init embedding tables on top of `base`, and those tables are 2 x 32 x 384 = 24,576 trainable parameters, 0.17% of the 14,168,832-parameter model -- read from `model.imprint.report()` on a built model, because the accept report's `imprinter_params` counts only LEARNED LADDER rotary parameters (imprinter/agent/api.py:160-169) and reports 0 for an embedding arm. So `abs_grid - base` cannot distinguish 'the row and column information helped' from '24,576 more parameters helped', and the project's rule is that what carries a claim is the treatment-versus-control contrast, pre-registered as its own contrast. `abs_grid_shuf` is that control: the SAME two 32-row tables, the same parameter count, the same absence pattern (none -- every token has a row and a column), with each field's values permuted among the record's 1,024 token positions by `shuffled_field`. Verified directly on a 32x32 raster record before the arm was proposed: each of the 32 values still appears exactly 32 times per image so the marginal is preserved exactly; both tables take the same shuffle seed so within a record they share one permutation, which means the (row, col) pair at a token is still one of the 1,024 real grid cells and merely the wrong one; all 1,024 cells are used exactly once; and ZERO of the 1,024 tokens keeps its true cell. The one thing destroyed is therefore the alignment between a token and its cell, which is exactly the information the real arm delivers. The shuffle is drawn once at extraction and cached, so all five training seeds see the SAME permutation -- this is one draw of a random key, not five, and a different draw could differ. SCORED AGAINST THE ARM IT CONTROLS FOR, not against the family's baseline: a control read against the baseline can invert its sign where the arm keeps a real coordinate, and both arms here keep `base`'s 16 geometric `seq` planes, so the shared baseline cancels only in the arm-against-arm contrast. `abs_grid_shuf - base` is declared second to say what the two emptied tables are worth on their own -- on chorales eight matched-width empty tables were a small resolved COST and on protein a large one, while on DNA language modelling they were null, so the sign is not predictable from prior rounds and is worth reading rather than assuming. No control is run for `none`, `base` or `rot_axial`: built models put all three at exactly 14,168,832 trainable parameters, so they carry ZERO trainable imprinter parameters and there is no capacity to match or to empty; a shuffled twin of a fixed rotary plane is a DAMAGED baseline rather than a capacity-matched one, which is what round 6's five rotary 'shuffled' nulls actually were. Read at the FINAL step, descending corpus, trajectory-shape rule, 4,000 steps a budget choice -- every number is a schedule-conditional LOWER BOUND. Floor 0.00155 pooled, entry threshold only; the per-contrast MDE is recomputed from this family's own paired spread and reported in notes.md. `abs_grid` and `base` are the SAME RUNS as family 1 -- same arm ids, same five seeds, same schedule -- reused by the harness rather than retrained, which is what makes this control comparable to its treatment.",
+  "predicate": "mean('abs_grid vs abs_grid_shuf') < 0 and q('abs_grid vs abs_grid_shuf') < 0.05"
+ },
+ "arms": {
+  "base": "../specs/base.json",
+  "abs_grid": "../specs/abs_grid.json",
+  "abs_grid_shuf": "abs_grid_shuf.json"
+ },
+ "contrasts": [
+  {
+   "a": "abs_grid",
+   "b": "abs_grid_shuf",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "final",
+   "label": "abs_grid vs abs_grid_shuf"
+  },
+  {
+   "a": "abs_grid_shuf",
+   "b": "base",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "final",
+   "label": "abs_grid_shuf vs base"
+  }
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "floor": "pooled:cifar32",
+ "parent": "9857913d1180",
+ "notes": "Family 2 of the cifar-position round: five NEW runs only -- `abs_grid` and `base` are reused from family 1 at the same arm ids and the same five seeds, which is what the rule 'same family, same seeds, same budget, corrected together' requires of a control. TWO contrasts, both declared before the control's first run, Benjamini-Hochberg corrected within this family; `abs_grid vs base` is NOT re-declared here because family 1 already scored it and re-declaring would only widen this family's correction. This family does not bear on either of the round's two deliverables -- `none vs base` has no capacity difference in it at all, and `rot_axial vs abs_grid` is arm-against-arm -- it exists so that any statement of the form 'the row and column coordinate is worth X' is reportable rather than confounded. Requested by the operator after the researcher ranked it below two other claims on the card: the ranking was right on priority and wrong on substance, because without this contrast `abs_grid vs base` is not blunt, it is uninterpretable."
+}

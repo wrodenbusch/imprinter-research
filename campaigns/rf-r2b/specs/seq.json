@@ -1,0 +1,105 @@
+{
+ "backbone": null,
+ "coordinates": [
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 6.283185307179586,
+    "planes": 16,
+    "presence": false,
+    "spectrum": "geometric"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "inject": null,
+   "kind": "metric",
+   "name": "seq",
+   "provenance": "declared",
+   "range": null,
+   "site": "rotary",
+   "why": "the position encoding a standard transformer has",
+   "width": 1
+  }
+ ],
+ "corpus": {
+  "block_size": 256,
+  "continuous_dim": 0,
+  "continuous_id": null,
+  "eot": 256,
+  "files": {
+   "pack/cfo_q.npy": "sha256:e06edb7aaa30bc6b7b5ab2a88b83252f583bd410be16e30687ca24c618b15a66",
+   "pack/meta.json": "sha256:10af9f1ea3e4b24f0741080dae9b9bfb8a39b302a02135777593e5d077b28e34",
+   "pack/mod.npy": "sha256:1f36c139328a7cec9873cc91711fad1a7483f46502a94eac1393df0ee28dcc1a",
+   "pack/snr_q.npy": "sha256:5b153ad6c185321ef1837fe79aa54c248525b73b10efce254b56fd352ba3787f",
+   "pack/sym_phase.npy": "sha256:34f709993247d5a4432ab620f45d89664b9cf9bb2becc6ad2cae6de222364b4b",
+   "pack/sym_phase_est.npy": "sha256:6ccf8259cea0733c7835a683dfdccf25c90ffcc804cca958fefd4c79c054a583",
+   "pack/sym_phase_pre.npy": "sha256:c9a013e1565a9a5294fa347ff431e30766373d62c132efb7982b88c026f1c406",
+   "pack/tok_off.npy": "sha256:67211e40baef6e267b03b3d7ad9e5e372b9a9c13298cb9e304b18c3c0f5a3a57",
+   "pack/tokens.npy": "sha256:d7d5eddbcdc2699a999c314a3dd145cec9f574487031f4ff75d26ca40967a9b6"
+  },
+  "format": "imprinter.formats.fields:fields_pack",
+  "n_classes": 0,
+  "name": "rf_sym8pre",
+  "pack": "/mnt/ai/imprinter/packs/rf/sym8pre",
+  "render": "iq16x16",
+  "scored_ids": null,
+  "scored_span": null,
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/rf/sym8pre",
+  "vocab_size": 257
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "name": "rf_r2b_seq",
+ "notes": "",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 100,
+  "eval_records": 5000,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0008,
+  "lr_decay_iters": 2500,
+  "lr_smoked": true,
+  "max_iters": 2500,
+  "micro_batch": 48,
+  "min_lr": 8e-05,
+  "records_per_step": 48,
+  "token_budget": 16384,
+  "warmup_iters": 100,
+  "weight_decay": 0.1
+ },
+ "task": "read"
+}

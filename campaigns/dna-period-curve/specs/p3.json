@@ -1,0 +1,141 @@
+{
+ "backbone": null,
+ "coordinates": [
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 6.283185307179586,
+    "planes": 16,
+    "presence": false,
+    "spectrum": "geometric"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "inject": null,
+   "kind": "metric",
+   "name": "seq",
+   "provenance": "declared",
+   "range": 199,
+   "site": "rotary",
+   "why": "token index on 16 fixed geometric planes, base 10000: the position encoding a standard transformer has",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 3.0,
+    "planes": 1,
+    "presence": false,
+    "spectrum": "period"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "inject": null,
+   "kind": "cyclic",
+   "name": "p3",
+   "provenance": "declared",
+   "range": 199,
+   "site": "rotary",
+   "why": "one plane turning a full circle every 3 bases. Rotary delivers 'j is in the same phase as i' whatever the record's unknown frame offset -- relative phase, the only kind this corpus contains. k=3 is round 6's confirmed arm; 2.5 and 3.5 are the sharpest test of whether 3 specifically matters; 5, 7 and 11 are coprime to 3; 6 and 12 are CONFOUNDED by the geometric spectrum's own planes at 6.28 and 11.17.",
+   "width": 1
+  }
+ ],
+ "corpus": {
+  "block_size": 200,
+  "continuous_dim": 0,
+  "continuous_id": null,
+  "eot": 4,
+  "files": {
+   "pack/meta.json": "sha256:c0d59cf885c9a9663b45fce7d8c1c23962b2474e2ac866b4e34cebb8102769e1",
+   "pack/phase21.npy": "sha256:48d28eac3b596df77916a54c58f5977719d37cf8fbd92dfe79711d7de954153d",
+   "pack/phase3.npy": "sha256:45ed852eb1ae96d45992931ce9ae48a2cc4d89e5ed116c90cb0b1732c21fb6ac",
+   "pack/tok_off.npy": "sha256:3a0ff6069a8536c8f7fc5e35b9a595b8c87073db8f34bbf7c6fb9d06f559a8be",
+   "pack/tokens.npy": "sha256:ad845295cea900e9bec61fd941e843bec6224fb8bc2b0e096038f34152d564ce"
+  },
+  "format": "imprinter_extensions.dna:dna_coding_pack",
+  "n_classes": 0,
+  "name": "dna_coding",
+  "pack": "/mnt/ai/imprinter/packs/dna/coding",
+  "render": "nucleotides",
+  "scored_ids": null,
+  "scored_span": null,
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/dna/coding",
+  "vocab_size": 5
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "name": "dna_pc_p3",
+ "notes": "Baseline, base 10000: comparable with every earlier campaign here.",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 500,
+  "eval_records": 3750,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0008,
+  "lr_decay_iters": 6000,
+  "lr_smoked": true,
+  "max_iters": 6000,
+  "micro_batch": 48,
+  "min_lr": 8e-05,
+  "records_per_step": 48,
+  "token_budget": 16384,
+  "warmup_iters": 100,
+  "weight_decay": 0.1
+ },
+ "task": "read"
+}

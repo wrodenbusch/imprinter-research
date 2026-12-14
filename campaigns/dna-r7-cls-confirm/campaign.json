@@ -1,0 +1,95 @@
+{
+ "adopt_schedule": true,
+ "agent_readable": true,
+ "allowed_backbones": [
+  "imprinter.model:gpt"
+ ],
+ "allowed_statistics": [
+  "imprinter.stats.paired:paired_t"
+ ],
+ "budget_gpu_hours": 15.0,
+ "component_root": "../dna-r7-cls",
+ "corpus": {
+  "block_size": 200,
+  "continuous_dim": 0,
+  "continuous_id": null,
+  "eot": 4,
+  "files": {
+   "pack/labels.npy": "sha256:49ef215f6ced493c267461ebf994ca0431228c8d025b6b9bfd0f7907a201295c",
+   "pack/meta.json": "sha256:cfe866aa4e092d7e78ec1fca9069ac3b10bef92e28ce18650cd8fd008d61bdd3",
+   "pack/phase21.npy": "sha256:885abed926c6ff611c7777d8465d6db39f8da0881ef74015aa804ce9015c5d59",
+   "pack/phase3.npy": "sha256:b71c16c4dee3f6dacb6ccbb47cb0ebd49263c0163c4447e44342f608e25eea7c",
+   "pack/tok_off.npy": "sha256:6d568e5ef0382c868472d252c36f859dd71b9335b08af137570c9e0b2fd05cc1",
+   "pack/tokens.npy": "sha256:61e0a5c71f2b86a7d941af152f56e65dcab5276c2c53c3b89acf20d0ac8d66e0"
+  },
+  "format": "imprinter_extensions.dna:dna_both_pack",
+  "n_classes": 2,
+  "name": "dna_both",
+  "pack": "/mnt/ai/imprinter/packs/dna/both",
+  "render": "nucleotides",
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/dna/both",
+  "vocab_size": 5
+ },
+ "data_licence": {
+  "attribution": "Genomic Benchmarks version 1 (Gresova et al.), Zenodo record 16605299, doi:10.5281/zenodo.16605299, CC BY 4.0. Dataset demo_coding_vs_intergenomic_seqs. Package code: Stanford/ILIAD genomic-benchmarks, MIT.",
+  "redistributable": true,
+  "spdx": "CC-BY-4.0",
+  "tags": [
+   "genomics",
+   "dna",
+   "coding-sequence",
+   "genomic-benchmarks"
+  ]
+ },
+ "data_source": "private",
+ "device": "cuda",
+ "floors": {
+  "declared": 0.004
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "hours_by_site": {},
+ "hours_per_run": 0.2,
+ "leak_canary": {},
+ "ledger_chained": true,
+ "name": "dna-r7-cls-confirm",
+ "notes": "ROUND 7 (DNA CLASSIFICATION) CONFIRM: one family, fresh seeds 5-9, the whole 25,000-row published test split evaluated. THE METRIC IS `val_cls_err` / `test_cls_err`, which is ERROR RATE -- lower is better, like every other metric here, so the predicates and the floors work unchanged. `cls_acc` is logged because it is what a benchmark quotes and nothing selects on it. A contrast must name a test_ metric when its split is 'test'; the harness refuses otherwise. CLASSICAL BASELINES on this exact test split, recomputable with `python -m imprinter_extensions.dna.baselines`: majority 50.00, GC alone 74.58, period-3 power alone 78.04, 3-mer 86.98, 3-mer+period-3 89.36, 5-mer 89.48. The rhythm is worth +2.38 points over composition alone. PUBLISHED, same test split, NOT comparable to a from-scratch model: CNN 87.6/89.6, HyenaDNA 91.3, DNABERT 92.5, ConvNova 94.3. Those were pretrained on whole genomes. Report our number BESIDE them as context; claim no comparison. 34 of 25,000 published test rows (0.14%) also appear in train; left in place so the test set stays the published one, and pinned in a test. The val split is the last tenth of the published TRAIN rows (the benchmark has no val split), so selection happens on data the published models trained on -- slightly in our favour, stated rather than buried. ",
+ "root": "/mnt/ai/imprinter/runs/dna-r7-cls-confirm",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 200,
+  "eval_records": 7500,
+  "eval_test_records": 25000,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0008,
+  "lr_decay_iters": 6000,
+  "lr_smoked": true,
+  "max_iters": 6000,
+  "micro_batch": 48,
+  "min_lr": 8e-05,
+  "records_per_step": 48,
+  "token_budget": 16384,
+  "warmup_iters": 200,
+  "weight_decay": 0.1
+ },
+ "seeds_available": [
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "single_family": true
+}

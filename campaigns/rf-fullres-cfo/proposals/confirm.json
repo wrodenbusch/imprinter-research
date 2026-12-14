@@ -1,0 +1,61 @@
+{
+ "hypothesis": {
+  "text": "Carrier frequency offset delivered as one rotary plane over its accumulated phase beats the SAME offset as a per-record table with one row per value the pack holds (201 rows, identical information). Confirmation standard: fresh seeds 50-59, test split read at best validation.",
+  "predicate": "mean('cfo_rot vs cfo_emb201') < 0 and q('cfo_rot vs cfo_emb201') < 0.05"
+ },
+ "arms": {
+  "cfo_rot": "../specs/cfo_rot.json",
+  "cfo_emb201": "../specs/cfo_emb201.json",
+  "cfo_emb201_wrong": "../specs/cfo_emb201_wrong.json",
+  "cfo_emb": "../specs/cfo_emb.json"
+ },
+ "contrasts": [
+  {
+   "a": "cfo_rot",
+   "b": "cfo_emb201",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "cfo_rot vs cfo_emb201"
+  },
+  {
+   "a": "cfo_emb201",
+   "b": "cfo_emb201_wrong",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "cfo_emb201 vs cfo_emb201_wrong"
+  },
+  {
+   "a": "cfo_emb201",
+   "b": "cfo_emb",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "cfo_emb201 vs cfo_emb"
+  },
+  {
+   "a": "cfo_rot",
+   "b": "cfo_emb",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "cfo_rot vs cfo_emb"
+  }
+ ],
+ "seeds": [
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59
+ ],
+ "floor": "declared",
+ "parent": null,
+ "notes": "Full-resolution rerun of rounds 3/5's route contrast; see campaigns/rf/make_rf_fullres.py."
+}

@@ -1,0 +1,89 @@
+{
+ "adopt_schedule": false,
+ "agent_readable": true,
+ "allowed_backbones": [
+  "imprinter_extensions.qwen2:qwen2_lora",
+  "imprinter_extensions.qwen2:qwen2_frozen"
+ ],
+ "allowed_statistics": [
+  "imprinter.stats.paired:paired_t"
+ ],
+ "budget_gpu_hours": 60.0,
+ "component_root": "../libero-r10",
+ "corpus": {
+  "block_size": 320,
+  "continuous_dim": 2176,
+  "continuous_id": 151921,
+  "eot": 151922,
+  "files": {},
+  "format": null,
+  "n_classes": 0,
+  "name": "minivla_libero_90",
+  "pack": "/mnt/ai/imprinter/packs/minivla_libero90",
+  "render": "minivla_dinosiglip",
+  "scored_ids": [
+   151665,
+   151921
+  ],
+  "scored_span": null,
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/minivla_libero90",
+  "unit_scale": 1,
+  "vocab_size": 151936
+ },
+ "data_licence": {
+  "attribution": "LIBERO (Liu et al.) via yifengzhu-hf/LIBERO-datasets; MiniVLA checkpoint Stanford-ILIAD/minivla-libero90-prismatic",
+  "redistributable": false,
+  "spdx": "apache-2.0"
+ },
+ "data_source": "private",
+ "device": "cuda",
+ "floors": {
+  "declared": 0.0117
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 896,
+  "n_head": 14,
+  "n_layer": 24
+ },
+ "hours_by_site": {},
+ "hours_per_run": 0.4,
+ "leak_canary": {},
+ "ledger_chained": true,
+ "name": "libero-r10",
+ "notes": "ROUND 10. Baseline 2.8154 nats, floor 0.0117 (paired sd, measured from 5 seeds of LoRA-with-no-coordinate). READ EFFECTS AT THE BEST VALIDATION MILESTONE: at the endpoint the seed spread is 1.9x larger and the mean shifts 0.035 nats, more than twice the resolution. qwen2_tuned is NOT permitted -- full fine-tuning needs ~8 GB of optimiser state and will not fit; LoRA trains 0.1% of the weights, so this round does NOT measure the project's 7% fine-tuned figure. Do not run two arms on one card: this model OOMs at two concurrent runs.",
+ "root": "/mnt/ai/imprinter/runs/libero-r10",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 200,
+  "eval_records": 1024,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0002,
+  "lr_decay_iters": 4000,
+  "lr_smoked": true,
+  "max_iters": 4000,
+  "micro_batch": 2,
+  "min_lr": 2e-05,
+  "records_per_step": 8,
+  "token_budget": 2472,
+  "warmup_iters": 80,
+  "weight_decay": 0.0
+ },
+ "seeds_available": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "single_family": false
+}

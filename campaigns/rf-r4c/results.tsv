@@ -1,0 +1,2 @@
+family_id	commit	verdict	mean	q	status	description
+eacbdabd520e	5c71bea	True	-0.06790	0.00963	complete	At 10,000 steps, past round 4's training stalls, relative and absolute grid position together (axial rotary on t and f plus row/column tables) beat the same machinery with every value shuffled within the record. Secondary: which half carries the gain, from the two half-shuffled mixes.

@@ -1,0 +1,86 @@
+{
+ "hypothesis": {
+  "text": "CONFIRMATION of the search family's predicate on fresh seeds 20-29, read on the TEST split (selected at best validation). An estimate of symbol timing that uses information the model does not have (Oerder-Meyr over a 512-sample preamble before each record) keeps part of the true phase's gain: it beats its own within-record shuffle. Secondary, not in the predicate: the fraction of the true phase's gain it keeps, whether it beats the free relative plane, and (post hoc, per-record loss by SNR) where it stops paying.",
+  "predicate": "mean('phase_pre vs phase_pre_shuf') < 0 and q('phase_pre vs phase_pre_shuf') < 0.05"
+ },
+ "arms": {
+  "seq": "../specs/seq.json",
+  "phase_true": "../specs/phase_true.json",
+  "phase_pre": "../specs/phase_pre.json",
+  "phase_pre_shuf": "../specs/phase_pre_shuf.json",
+  "p8_rot": "../specs/p8_rot.json"
+ },
+ "contrasts": [
+  {
+   "a": "phase_pre",
+   "b": "phase_pre_shuf",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "phase_pre vs phase_pre_shuf"
+  },
+  {
+   "a": "phase_true",
+   "b": "phase_pre",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "phase_true vs phase_pre"
+  },
+  {
+   "a": "phase_pre",
+   "b": "p8_rot",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "phase_pre vs p8_rot"
+  },
+  {
+   "a": "phase_true",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "phase_true vs seq"
+  },
+  {
+   "a": "phase_pre",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "phase_pre vs seq"
+  },
+  {
+   "a": "phase_pre_shuf",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "phase_pre_shuf vs seq"
+  },
+  {
+   "a": "p8_rot",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "p8_rot vs seq"
+  }
+ ],
+ "seeds": [
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29
+ ],
+ "floor": "declared",
+ "parent": null,
+ "notes": "Confirms campaign rf-r2b's search family (predicate True on validation, seeds 10-19). Same specs, same predicate, test split."
+}

@@ -1,0 +1,2 @@
+family_id	commit	verdict	mean	q	status	description
+58760fa73d1a	697d030	False	-0.00012	0.856	complete	Round 1's absolute-timing gain survives estimation: a causal Oerder-Meyr estimate of the symbol phase (held-out exact accuracy 0.42 over SNR 0-20 dB), used in training and evaluation, beats its own within-record shuffle. Secondary, not in the predicate: how much of the true phase's gain the estimate keeps, whether it beats the free relative plane, and (post hoc, per-record losses by SNR) the SNR below which it stops helping.

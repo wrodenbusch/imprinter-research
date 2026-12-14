@@ -1,0 +1,92 @@
+{
+ "adopt_schedule": false,
+ "agent_readable": true,
+ "allowed_backbones": [
+  "imprinter.model:gpt"
+ ],
+ "allowed_statistics": [
+  "imprinter.stats.paired:paired_t"
+ ],
+ "budget_gpu_hours": 60.0,
+ "component_root": "",
+ "corpus": {
+  "block_size": 150,
+  "continuous_dim": 768,
+  "continuous_id": 320,
+  "eot": 321,
+  "files": {},
+  "format": "imprinter_extensions.libero:libero_pack",
+  "n_classes": 0,
+  "name": "libero_spatial",
+  "pack": "/mnt/ai/imprinter/packs/libero_spatial",
+  "render": "libero_patches",
+  "scored_ids": [
+   0,
+   256
+  ],
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/libero_spatial",
+  "vocab_size": 322
+ },
+ "data_licence": {
+  "attribution": "LIBERO (Liu et al., 2023), suite libero_spatial, MIT licence. Demonstrations as distributed with the libero package.",
+  "redistributable": false,
+  "spdx": "MIT",
+  "tags": [
+   "robotics",
+   "manipulation",
+   "vla",
+   "libero"
+  ]
+ },
+ "data_source": "private",
+ "device": "cuda",
+ "floors": {
+  "declared": 0.01
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "hours_by_site": {},
+ "hours_per_run": 0.2,
+ "leak_canary": {},
+ "ledger_chained": true,
+ "name": "libero-r8",
+ "notes": "ROUND 8 (LIBERO, from scratch) SEARCH: test split never evaluated. The first TWO-DIMENSIONAL coordinate this project has tested. RECORD: 128 patch positions (two 128x128 views at 16x16), 15 proprioception tokens, 7 action tokens = 150. A patch's vector is its RAW PIXELS, not a pretrained encoder's features. ONLY THE ACTION POSITIONS ARE SCORED (scored_ids=(0, 256)), so val_nats_tok is nats per predicted ACTION TOKEN. COORDINATES ARE READ AT shift=0, unlike every earlier corpus here. They describe the record's LAYOUT -- which view a patch came from, where in that view, which action dimension a slot holds -- and a layout is a property of the position itself. Shifting by one would tell each position about its neighbour's role instead of its own. LIMITS: one frame and no history, so velocity is unobservable and part of the action is unpredictable in principle -- the floor is above zero for reasons unrelated to imprinting. Action dim 6 (gripper) takes exactly two values over all 62,250 timesteps and gets 2 bins, not 256; the other six have 337-701 distinct values. Splits are by EPISODE (40/5/5 per task), never by timestep: consecutive frames of one demonstration are nearly identical and a timestep split would report memorisation as generalisation. COST NOTE, measured before the campaign: a rotary coordinate over a field that is ABSENT somewhere must set presence=False when learned=False. presence=True costs 596 ms a step against 98 -- SIX TIMES -- and changes the loss by nothing (5.8492 at step 0 and 4.1617 at step 200 under both, to four decimal places). It pays for a mask-dependent per-token angle with nothing to learn. A property of the harness, not of this corpus. Method: docs/AUTORESEARCH-PROTOCOL.md stages 0 to 8. Stage 6b (combination) is not an afterthought here: 2D position has a case for BOTH routes, so a coordinate that needs them together is a live hypothesis. Stage 8 is the lessons -- this is the first two-dimensional coordinate this project has tested. OFFLINE FIRST. Action-token loss is a proxy; task success in the simulator is the real metric and is available (LIBERO + robosuite + mujoco installed, reset and step verified under MUJOCO_GL=egl). Run rollouts only for arms that showed an offline effect: they are slow and cannot resolve small differences without many of them. ",
+ "root": "/mnt/ai/imprinter/runs/libero-r8",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 200,
+  "eval_records": 2048,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0006,
+  "lr_decay_iters": 6000,
+  "lr_smoked": true,
+  "max_iters": 6000,
+  "micro_batch": 32,
+  "min_lr": 6e-05,
+  "records_per_step": 32,
+  "token_budget": 8192,
+  "warmup_iters": 200,
+  "weight_decay": 0.1
+ },
+ "seeds_available": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "single_family": false
+}

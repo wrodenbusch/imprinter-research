@@ -1,0 +1,20 @@
+{
+ "hypothesis": {
+  "text": "Calibration: through the harness, backbone torsions (phi, psi of the residue being predicted, rotary harmonics 1 and 2) lower validation and test loss against residue index alone, reproducing morphe protein_v3 (val -0.3191, test -0.3567 nats/token at the best-validation step). Reported, not gated: Ingraham et al. 2019's distance features (as the dist attention bias), alone and with their dihedral features (as a binned embedding), against the same baseline.",
+  "predicate": "mean('dihedral vs seq [val]') < 0 and q('dihedral vs seq [val]') < 0.05"
+ },
+ "arms": {"seq": "../specs/seq.json", "dihedral": "../specs/dihedral.json",
+          "ingraham-features": "../specs/ingraham-features.json", "dist-only": "../specs/dist-only.json"},
+ "contrasts": [
+  {"a": "dihedral", "b": "seq", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "dihedral vs seq [val]"},
+  {"a": "dihedral", "b": "seq", "metric": "test_nats_tok", "split": "test", "at": "best_val", "label": "dihedral vs seq [test]"},
+  {"a": "ingraham-features", "b": "seq", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "ingraham-features vs seq [val]"},
+  {"a": "ingraham-features", "b": "seq", "metric": "test_nats_tok", "split": "test", "at": "best_val", "label": "ingraham-features vs seq [test]"},
+  {"a": "dist-only", "b": "seq", "metric": "val_nats_tok", "split": "val", "at": "best_val", "label": "dist-only vs seq [val]"},
+  {"a": "dist-only", "b": "seq", "metric": "test_nats_tok", "split": "test", "at": "best_val", "label": "dist-only vs seq [test]"}
+ ],
+ "seeds": [0, 1, 2, 3, 4],
+ "floor": "pooled:cath42_val",
+ "parent": null,
+ "notes": "Plan acceptance B (morphe's arms only). Judged by accept_calibration.py against morphe's own logs. The Ingraham arms are reported beside the paper's perplexities and gate nothing. The Benjamini-Hochberg correction now spans six contrasts; the dihedral effect is about 200 paired sds, so its q stays far below 0.05. A separate campaign: its runs are never reused by search."
+}

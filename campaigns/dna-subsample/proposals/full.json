@@ -1,0 +1,30 @@
+{
+ "hypothesis": {
+  "text": "dna-subsample rung `full` (ladder TOP): 33750 training records on a 8000-step schedule, everything else held. Two arms differing in exactly one thing: `base` is token index on 16 fixed geometric rotary planes (base 10000, learned=False) -- the position encoding a standard transformer has -- and `codon_rot` adds ONE fixed rotary plane at period 3, byte-identical in allocation to round 6's confirmed DNA arm and carried unchanged at every rung of this round. Neither arm has a trainable imprinter parameter; a built period-3 rotary arm costs ONE parameter out of 14,164,224, so there is no capacity to match and no shuffled twin is run (round 6's five rotary 'shuffled' nulls were damaged baselines, not capacity controls). The quantity is the paired `codon_rot - base` difference in validation nats/token at each seed's best validation milestone, which is the reading rule this rung's floor was measured under. THIS FAMILY TESTS ONE RUNG ONLY. The round's question -- whether the period-3 plane's benefit grows as the training set shrinks 100x -- is a comparison ACROSS campaigns and carries no q-value; it is pre-registered in campaigns/dna-subsample/notes.md and is not this predicate. Floor 0.00052 (measured at this rung's own schedule, pooled within-draw where two draws exist), so at 5 paired seeds this family resolves an effect of 0.00065 nats and CANNOT resolve anything smaller. The baseline here is 1.28541 and its best milestone falls at step 4995-6327 of 8000. Rotary arms do not start at their baseline (+0.0003 nats at step 0, paid equally by every period), so a short schedule is biased AGAINST this arm; that bias is matched within each schedule-matched pair and is not matched down the ladder, which is why the matched pairs and not the ladder are the test.",
+  "predicate": "mean('codon_rot vs base') < 0 and q('codon_rot vs base') < 0.05"
+ },
+ "arms": {
+  "base": "../specs/full_base.json",
+  "codon_rot": "../specs/full_codon_rot.json"
+ },
+ "contrasts": [
+  {
+   "a": "codon_rot",
+   "b": "base",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "codon_rot vs base"
+  }
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "floor": "pooled:dna_coding",
+ "parent": null,
+ "notes": "Rung full of the dna-subsample data-size round; one of six, one per campaign, because each rung has its own corpus pack AND its own schedule and a family may not mix either. Seeds 5, set from this rung's OWN measured floor so that every rung can resolve the same effect. Reading rule: best validation milestone (at=best_val on val_nats_tok) -- the small rungs lose 0.29-0.33 nats between their best milestone and step 400, so the final step is not readable. The PRIMARY matched comparison of this round is a FIXED-STEP read (step 180 for the 400-step pair, step 700 for the 1400-step pair) which the Contrast dataclass cannot express; it is computed from these same runs with stats.paired.read_arm(at_step=...) and paired_t, pre-registered in notes.md before any run started. The per-contrast MDE is recomputed from this family's own paired spread; the floor above is the entry threshold only, and on this corpus a five-seed floor came in 2.3x too low once 25 runs existed."
+}

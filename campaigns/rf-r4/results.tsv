@@ -1,0 +1,2 @@
+family_id	commit	verdict	mean	q	status	description
+cae65231a4ee	dd7dd6b	False	-0.00900	0.0264	complete	On a real 2-D grid (OFDM resource grid, raster order), both halves of grid position are real: axial rotary on (symbol, subcarrier) with 16 planes per axis beats its within-record shuffle, AND row/column tables beat theirs. Written expectation from round 1, not in the predicate: the tables subsume the rotary (both = grid_emb), so grid_emb <= axial.

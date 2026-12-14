@@ -1,0 +1,91 @@
+{
+ "adopt_schedule": false,
+ "agent_readable": true,
+ "allowed_backbones": [
+  "imprinter.model:gpt"
+ ],
+ "allowed_statistics": [
+  "imprinter.stats.paired:paired_t"
+ ],
+ "budget_gpu_hours": 0.0,
+ "component_root": "../dna-subsample",
+ "corpus": {
+  "block_size": 200,
+  "continuous_dim": 0,
+  "continuous_id": null,
+  "eot": 4,
+  "files": {
+   "pack/meta.json": "sha256:c0d59cf885c9a9663b45fce7d8c1c23962b2474e2ac866b4e34cebb8102769e1",
+   "pack/phase21.npy": "sha256:48d28eac3b596df77916a54c58f5977719d37cf8fbd92dfe79711d7de954153d",
+   "pack/phase3.npy": "sha256:45ed852eb1ae96d45992931ce9ae48a2cc4d89e5ed116c90cb0b1732c21fb6ac",
+   "pack/tok_off.npy": "sha256:3a0ff6069a8536c8f7fc5e35b9a595b8c87073db8f34bbf7c6fb9d06f559a8be",
+   "pack/tokens.npy": "sha256:ad845295cea900e9bec61fd941e843bec6224fb8bc2b0e096038f34152d564ce"
+  },
+  "format": "imprinter_extensions.dna:dna_coding_pack",
+  "n_classes": 0,
+  "name": "dna_coding",
+  "pack": "/mnt/ai/imprinter/packs/dna/coding",
+  "render": "nucleotides",
+  "scored_ids": null,
+  "scored_span": null,
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/dna/coding",
+  "unit_scale": 1,
+  "vocab_size": 5
+ },
+ "data_licence": {
+  "attribution": "Genomic Benchmarks v1 (Gresova et al.), Zenodo 16605299, CC BY 4.0, subsampled; evaluation split unchanged",
+  "redistributable": true,
+  "spdx": "CC-BY-4.0"
+ },
+ "data_source": "private",
+ "device": "cuda",
+ "floors": {
+  "pooled:dna_coding": 0.00052
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "hours_by_site": {},
+ "hours_per_run": 0.0,
+ "leak_canary": {},
+ "ledger_chained": true,
+ "name": "dna-subsample-full",
+ "notes": "DATA-SIZE ROUND, rung full: 33750 training records. probe baseline 1.28580 nats, schedule 8000 steps with the measured turnover at about 65% of it. The evaluation split is the SAME 3,750 validation and 12,500 test records at every size, verified byte-identical, which is the only reason losses compare across sizes. FLOOR 0.00052 MEASURED at this rung's own schedule from five baseline seeds. eval_interval 200 gives 40 milestones, fine enough that a shift in the valley is not read as a loss difference. One run per card.",
+ "root": "/mnt/ai/imprinter/runs/dna-subsample-full",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 200,
+  "eval_records": 3750,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0008,
+  "lr_decay_iters": 8000,
+  "lr_smoked": true,
+  "max_iters": 8000,
+  "micro_batch": 48,
+  "min_lr": 8e-05,
+  "records_per_step": 48,
+  "token_budget": 16384,
+  "warmup_iters": 100,
+  "weight_decay": 0.1
+ },
+ "seeds_available": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "single_family": false
+}

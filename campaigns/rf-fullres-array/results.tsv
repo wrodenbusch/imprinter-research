@@ -1,0 +1,2 @@
+family_id	commit	verdict	mean	q	status	description
+97315d3260b7	a66f161	True	-0.01474	4.66e-05	complete	Antenna steering phase delivered as one rotary plane over the accumulated steering phase beats the SAME angle as element + angle tables with one angle row per whole degree (121 rows, identical information). Confirmation standard: fresh seeds 50-59, test split read at best validation.

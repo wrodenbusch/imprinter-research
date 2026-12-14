@@ -1,0 +1,69 @@
+{
+ "hypothesis": {
+  "text": "Round 4's both arm (axial rotary on t and f plus row/column tables) beat either half by ~43 millinats with no capacity control. If relative and absolute grid position are complementary information, both beats its all-shuffled twin (same machinery, values permuted within each record). Secondary, not in the predicate: which half carries the joint gain, from the two half-shuffled mixes.",
+  "predicate": "mean('both vs both_shuf') < 0 and q('both vs both_shuf') < 0.05"
+ },
+ "arms": {
+  "both": "../specs/both.json",
+  "both_shuf": "../specs/both_shuf.json",
+  "axial_gshuf": "../specs/axial_gshuf.json",
+  "gshuf_axial": "../specs/gshuf_axial.json"
+ },
+ "contrasts": [
+  {
+   "a": "both",
+   "b": "both_shuf",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "both vs both_shuf"
+  },
+  {
+   "a": "axial_gshuf",
+   "b": "both_shuf",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "axial_gshuf vs both_shuf"
+  },
+  {
+   "a": "gshuf_axial",
+   "b": "both_shuf",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "gshuf_axial vs both_shuf"
+  },
+  {
+   "a": "both",
+   "b": "axial_gshuf",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "both vs axial_gshuf"
+  },
+  {
+   "a": "both",
+   "b": "gshuf_axial",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "both vs gshuf_axial"
+  }
+ ],
+ "seeds": [
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "floor": "declared",
+ "parent": null,
+ "notes": "Follow-up to rf-r4 family cae65231a4ee (predicate False; both uncontrolled)."
+}

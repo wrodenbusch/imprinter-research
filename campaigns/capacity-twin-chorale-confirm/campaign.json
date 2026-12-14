@@ -1,0 +1,85 @@
+{
+ "adopt_schedule": true,
+ "agent_readable": true,
+ "allowed_backbones": [
+  "imprinter.model:gpt"
+ ],
+ "allowed_statistics": [
+  "imprinter.stats.paired:paired_t"
+ ],
+ "budget_gpu_hours": 6.0,
+ "component_root": "../capacity-twin-chorale",
+ "corpus": {
+  "block_size": 2560,
+  "continuous_dim": 0,
+  "continuous_id": null,
+  "eot": 47,
+  "files": {},
+  "format": "imprinter_extensions.chorale:chorale_pack",
+  "n_classes": 0,
+  "name": "jsb16",
+  "pack": "/mnt/ai/imprinter/packs/jsb16",
+  "render": "voice-steps",
+  "scored_ids": null,
+  "scored_span": null,
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/jsb16",
+  "unit_scale": 1,
+  "vocab_size": 48
+ },
+ "data_licence": {
+  "attribution": "JSB chorales, as used by chorale rounds 3, 4 and 5",
+  "redistributable": false,
+  "spdx": "unknown"
+ },
+ "data_source": "public",
+ "device": "cuda",
+ "floors": {
+  "pooled:jsb16": 0.01056
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "hours_by_site": {},
+ "hours_per_run": 0.1,
+ "leak_canary": {},
+ "ledger_chained": true,
+ "name": "capacity-twin-chorale-confirm",
+ "notes": "CAPACITY TWIN. Baseline 0.57287 nats; floor 0.01056 is the median paired spread over 88 arms of chorale-r5-routes at this schedule, and this baseline arm's own is 0.00725 -- the looser one gates. The question is what an EMPTY 16-row table is worth, so beat_rand (random content, three table draws) is the arm that matters and beat_emb is the yardstick. One run per card -- never two.",
+ "root": "/mnt/ai/imprinter/runs/capacity-twin-chorale-confirm",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 100,
+  "eval_records": 76,
+  "eval_test_records": 4096,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0008,
+  "lr_decay_iters": 1200,
+  "lr_smoked": true,
+  "max_iters": 1200,
+  "micro_batch": 8,
+  "min_lr": 8e-05,
+  "records_per_step": 8,
+  "token_budget": 8192,
+  "warmup_iters": 100,
+  "weight_decay": 0.1
+ },
+ "seeds_available": [
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "single_family": true
+}

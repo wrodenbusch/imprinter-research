@@ -1,0 +1,96 @@
+{
+ "hypothesis": {
+  "text": "A carrier frequency offset is physically a rotation, so delivering it as one rotary plane whose angle is the accumulated offset phase beats the same ramp at another record's offset, AND beats the same offset delivered as an absolute per-record table.",
+  "predicate": "mean('cfo_rot vs cfo_rot_wrong') < 0 and q('cfo_rot vs cfo_rot_wrong') < 0.05 and mean('cfo_rot vs cfo_emb') < 0 and q('cfo_rot vs cfo_emb') < 0.05"
+ },
+ "arms": {
+  "seq": "../specs/seq.json",
+  "cfo_rot": "../specs/cfo_rot.json",
+  "cfo_rot_wrong": "../specs/cfo_rot_wrong.json",
+  "cfo_emb": "../specs/cfo_emb.json",
+  "cfo_emb_wrong": "../specs/cfo_emb_wrong.json",
+  "snr_emb": "../specs/snr_emb.json",
+  "snr_emb_wrong": "../specs/snr_emb_wrong.json"
+ },
+ "contrasts": [
+  {
+   "a": "cfo_rot",
+   "b": "cfo_rot_wrong",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "cfo_rot vs cfo_rot_wrong"
+  },
+  {
+   "a": "cfo_rot",
+   "b": "cfo_emb",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "cfo_rot vs cfo_emb"
+  },
+  {
+   "a": "cfo_emb",
+   "b": "cfo_emb_wrong",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "cfo_emb vs cfo_emb_wrong"
+  },
+  {
+   "a": "snr_emb",
+   "b": "snr_emb_wrong",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "snr_emb vs snr_emb_wrong"
+  },
+  {
+   "a": "cfo_rot",
+   "b": "seq",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "cfo_rot vs seq"
+  },
+  {
+   "a": "cfo_rot_wrong",
+   "b": "seq",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "cfo_rot_wrong vs seq"
+  },
+  {
+   "a": "cfo_emb",
+   "b": "seq",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "cfo_emb vs seq"
+  },
+  {
+   "a": "snr_emb",
+   "b": "seq",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "snr_emb vs seq"
+  }
+ ],
+ "seeds": [
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "floor": "declared",
+ "parent": null,
+ "notes": "Pre-registered before any run. Twins take ANOTHER record's value (a within-record shuffle of a per-record constant is the identity). SNR has no relational form, so it has a table arm only: the absolute-address reference point. Floor borrowed from the round-1 calibration on the sibling pack (same generator, CFO off); per-contrast MDE recomputed at write-up."
+}

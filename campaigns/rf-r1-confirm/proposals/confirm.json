@@ -1,0 +1,95 @@
+{
+ "hypothesis": {
+  "text": "CONFIRMATION of the search family's predicate on fresh seeds 20-29, read on the TEST split (selected at best validation). Symbol timing splits into two real halves. RELATIVE: one rotary plane at the symbol period on the token index beats a matched-cost meaningless period (7). ABSOLUTE: the true per-record timing phase as an 8-row table beats its within-record shuffled twin -- unlike DNA, where the absolute table was null, because here centre and transition samples genuinely differ (0.06 nats of marginal information, measured on the pack).",
+  "predicate": "mean('p8_rot vs p7_rot') < 0 and q('p8_rot vs p7_rot') < 0.05 and mean('phase_emb vs phase_emb_shuf') < 0 and q('phase_emb vs phase_emb_shuf') < 0.05"
+ },
+ "arms": {
+  "seq": "../specs/seq.json",
+  "p8_rot": "../specs/p8_rot.json",
+  "p7_rot": "../specs/p7_rot.json",
+  "phase_emb": "../specs/phase_emb.json",
+  "phase_emb_shuf": "../specs/phase_emb_shuf.json",
+  "both": "../specs/both.json"
+ },
+ "contrasts": [
+  {
+   "a": "p8_rot",
+   "b": "p7_rot",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "p8_rot vs p7_rot"
+  },
+  {
+   "a": "phase_emb",
+   "b": "phase_emb_shuf",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "phase_emb vs phase_emb_shuf"
+  },
+  {
+   "a": "both",
+   "b": "phase_emb",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "both vs phase_emb"
+  },
+  {
+   "a": "both",
+   "b": "p8_rot",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "both vs p8_rot"
+  },
+  {
+   "a": "p8_rot",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "p8_rot vs seq"
+  },
+  {
+   "a": "phase_emb",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "phase_emb vs seq"
+  },
+  {
+   "a": "phase_emb_shuf",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "phase_emb_shuf vs seq"
+  },
+  {
+   "a": "p7_rot",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "p7_rot vs seq"
+  }
+ ],
+ "seeds": [
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29
+ ],
+ "floor": "declared",
+ "parent": null,
+ "notes": "Confirms campaign rf-r1's search family (predicate True on validation, seeds 10-19). Same specs, same predicate, test split."
+}

@@ -1,0 +1,135 @@
+{
+ "backbone": null,
+ "coordinates": [
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 6.283185307179586,
+    "planes": 16,
+    "presence": false,
+    "spectrum": "geometric"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "inject": null,
+   "kind": "metric",
+   "name": "seq",
+   "provenance": "declared",
+   "range": 149,
+   "site": "rotary",
+   "why": "position in the record on 16 fixed geometric planes: the encoding a standard transformer has, and the baseline every arm is read against",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "EmbedAllocation",
+    "bins": 7,
+    "decay": false,
+    "factored": false,
+    "hi": 7.0,
+    "init": "zeros",
+    "lo": 0.0,
+    "rows": 7,
+    "share_table_with": null
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "field",
+    "params": {
+     "name": "act_dim",
+     "shift": 0
+    },
+    "version": 1
+   },
+   "inject": null,
+   "kind": "categorical",
+   "name": "act_emb",
+   "provenance": "declared",
+   "range": 6,
+   "site": "embed",
+   "why": "which of the seven action dimensions a slot holds. They share one 256-bin vocabulary and are wildly different quantities -- three position deltas, three rotation deltas an order of magnitude smaller, and a binary gripper -- so only position distinguishes them",
+   "width": 1
+  }
+ ],
+ "corpus": {
+  "block_size": 150,
+  "continuous_dim": 768,
+  "continuous_id": 320,
+  "eot": 321,
+  "files": {},
+  "format": "imprinter_extensions.libero:libero_pack",
+  "n_classes": 0,
+  "name": "libero_spatial",
+  "pack": "/mnt/ai/imprinter/packs/libero_spatial",
+  "render": "libero_patches",
+  "scored_ids": [
+   0,
+   256
+  ],
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/libero_spatial",
+  "vocab_size": 322
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "name": "libero_act_emb",
+ "notes": "Which action dimension, alone. The one arm that touches the scored positions directly rather than the context.",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 200,
+  "eval_records": 2048,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0006,
+  "lr_decay_iters": 6000,
+  "lr_smoked": true,
+  "max_iters": 6000,
+  "micro_batch": 32,
+  "min_lr": 6e-05,
+  "records_per_step": 32,
+  "token_budget": 8192,
+  "warmup_iters": 200,
+  "weight_decay": 0.1
+ },
+ "task": "read"
+}

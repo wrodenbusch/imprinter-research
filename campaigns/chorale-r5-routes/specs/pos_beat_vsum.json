@@ -1,0 +1,127 @@
+{
+ "backbone": null,
+ "coordinates": [
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 6.283185307179586,
+    "planes": 16,
+    "presence": false,
+    "spectrum": "geometric"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_prefix",
+    "parser": "identity",
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "inject": null,
+   "kind": "metric",
+   "name": "seq",
+   "provenance": "declared",
+   "range": null,
+   "site": "rotary",
+   "why": "the token's own index through fixed sinusoidal rotary planes: what a standard transformer has. THE REFERENCE BASELINE.",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "ValueSumAllocation",
+    "bins": 16,
+    "decay": false,
+    "factored": false,
+    "hi": 16.0,
+    "lo": 0.0,
+    "rows": null,
+    "shared_across_heads": true
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "field",
+    "params": {
+     "name": "beat",
+     "shift": 1
+    },
+    "version": 1
+   },
+   "inject": null,
+   "kind": "cyclic",
+   "name": "beat_vsum",
+   "provenance": "declared",
+   "range": 15,
+   "site": "value_sum",
+   "why": "absolute sixteenth-note position in the bar",
+   "width": 1
+  }
+ ],
+ "corpus": {
+  "block_size": 2560,
+  "eot": 47,
+  "files": {},
+  "format": "imprinter_extensions.chorale:chorale_pack",
+  "name": "jsb16",
+  "pack": "/mnt/ai/imprinter/packs/jsb16",
+  "render": "voice-steps",
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/jsb16",
+  "vocab_size": 48
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "name": "jsb_pos_beat_vsum",
+ "notes": "THE REFERENCE BASELINE: the model knows the token's index, as a standard transformer does. Compare against this, not against a position-free model, or an effect is measured against nothing.",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 100,
+  "eval_records": 76,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0008,
+  "lr_decay_iters": 2500,
+  "lr_smoked": true,
+  "max_iters": 1200,
+  "micro_batch": 8,
+  "min_lr": 8e-05,
+  "records_per_step": 8,
+  "token_budget": 8192,
+  "warmup_iters": 100,
+  "weight_decay": 0.1
+ },
+ "task": "read"
+}

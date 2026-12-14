@@ -1,0 +1,2 @@
+family_id	commit	verdict	mean	q	status	description
+78842c073d1a	283702c	True	-0.07767	0.000602	complete	Round 4's both arm (axial rotary on t and f plus row/column tables) beat either half by ~43 millinats with no capacity control. If relative and absolute grid position are complementary information, both beats its all-shuffled twin (same machinery, values permuted within each record). Secondary, not in the predicate: which half carries the joint gain, from the two half-shuffled mixes.

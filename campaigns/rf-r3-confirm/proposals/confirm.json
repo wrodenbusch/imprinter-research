@@ -1,0 +1,96 @@
+{
+ "hypothesis": {
+  "text": "CONFIRMATION of the search family's predicate on fresh seeds 20-29, read on the TEST split (selected at best validation). A carrier frequency offset is physically a rotation, so delivering it as one rotary plane whose angle is the accumulated offset phase beats the same ramp at another record's offset, AND beats the same offset delivered as an absolute per-record table.",
+  "predicate": "mean('cfo_rot vs cfo_rot_wrong') < 0 and q('cfo_rot vs cfo_rot_wrong') < 0.05 and mean('cfo_rot vs cfo_emb') < 0 and q('cfo_rot vs cfo_emb') < 0.05"
+ },
+ "arms": {
+  "seq": "../specs/seq.json",
+  "cfo_rot": "../specs/cfo_rot.json",
+  "cfo_rot_wrong": "../specs/cfo_rot_wrong.json",
+  "cfo_emb": "../specs/cfo_emb.json",
+  "cfo_emb_wrong": "../specs/cfo_emb_wrong.json",
+  "snr_emb": "../specs/snr_emb.json",
+  "snr_emb_wrong": "../specs/snr_emb_wrong.json"
+ },
+ "contrasts": [
+  {
+   "a": "cfo_rot",
+   "b": "cfo_rot_wrong",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "cfo_rot vs cfo_rot_wrong"
+  },
+  {
+   "a": "cfo_rot",
+   "b": "cfo_emb",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "cfo_rot vs cfo_emb"
+  },
+  {
+   "a": "cfo_emb",
+   "b": "cfo_emb_wrong",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "cfo_emb vs cfo_emb_wrong"
+  },
+  {
+   "a": "snr_emb",
+   "b": "snr_emb_wrong",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "snr_emb vs snr_emb_wrong"
+  },
+  {
+   "a": "cfo_rot",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "cfo_rot vs seq"
+  },
+  {
+   "a": "cfo_rot_wrong",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "cfo_rot_wrong vs seq"
+  },
+  {
+   "a": "cfo_emb",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "cfo_emb vs seq"
+  },
+  {
+   "a": "snr_emb",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "snr_emb vs seq"
+  }
+ ],
+ "seeds": [
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29
+ ],
+ "floor": "declared",
+ "parent": null,
+ "notes": "Confirms campaign rf-r3's search family (predicate True on validation, seeds 10-19). Same specs, same predicate, test split."
+}

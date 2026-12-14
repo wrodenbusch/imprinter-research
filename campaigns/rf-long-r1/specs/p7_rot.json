@@ -1,0 +1,143 @@
+{
+ "backbone": null,
+ "coordinates": [
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 6.283185307179586,
+    "planes": 16,
+    "presence": false,
+    "spectrum": "geometric"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "inject": null,
+   "kind": "metric",
+   "name": "seq",
+   "provenance": "declared",
+   "range": null,
+   "site": "rotary",
+   "why": "the position encoding a standard transformer has",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 7.0,
+    "planes": 1,
+    "presence": false,
+    "spectrum": "period"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "inject": null,
+   "kind": "cyclic",
+   "name": "p7_rot",
+   "provenance": "declared",
+   "range": 7,
+   "site": "rotary",
+   "why": "matched-cost meaningless period, coprime with 8",
+   "width": 1
+  }
+ ],
+ "corpus": {
+  "block_size": 256,
+  "continuous_dim": 0,
+  "continuous_id": null,
+  "eot": 256,
+  "files": {
+   "pack/cfo_q.npy": "sha256:e06edb7aaa30bc6b7b5ab2a88b83252f583bd410be16e30687ca24c618b15a66",
+   "pack/meta.json": "sha256:7f1d846fa1abe04011e1037fa022a8332acd0de61286203740699d174e453c25",
+   "pack/mod.npy": "sha256:a5eda5192f82e3800986eb73e0e35382d60e7ca0e503115c09531125464ec249",
+   "pack/snr_q.npy": "sha256:c8d1c38daa7ad23f38530c274500047bc4c10b95e82ce55d7018b42bbae70b7b",
+   "pack/sym_phase.npy": "sha256:87439982eee05ed1b0ce9579d2c51943a3e6e5d065b3a9a2c75cd0d82c3db22e",
+   "pack/tok_off.npy": "sha256:67211e40baef6e267b03b3d7ad9e5e372b9a9c13298cb9e304b18c3c0f5a3a57",
+   "pack/tokens.npy": "sha256:311c0f789df89814df1a5db052fdcd56775cb40fd24927d9134cc952a50fa732"
+  },
+  "format": "imprinter.formats.fields:fields_pack",
+  "n_classes": 0,
+  "name": "rf_sym8",
+  "pack": "/mnt/ai/imprinter/packs/rf/sym8",
+  "render": "iq16x16",
+  "scored_ids": null,
+  "scored_span": null,
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/rf/sym8",
+  "vocab_size": 257
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "name": "rf_r1_p7_rot",
+ "notes": "",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 100,
+  "eval_records": 5000,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0008,
+  "lr_decay_iters": 10000,
+  "lr_smoked": true,
+  "max_iters": 10000,
+  "micro_batch": 48,
+  "min_lr": 8e-05,
+  "records_per_step": 48,
+  "token_budget": 16384,
+  "warmup_iters": 100,
+  "weight_decay": 0.1
+ },
+ "task": "read"
+}

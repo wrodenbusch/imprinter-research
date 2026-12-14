@@ -1,0 +1,313 @@
+{
+ "backbone": null,
+ "coordinates": [
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 6.283185307179586,
+    "planes": 16,
+    "presence": false,
+    "spectrum": "geometric"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "inject": null,
+   "kind": "metric",
+   "name": "seq",
+   "provenance": "declared",
+   "range": 149,
+   "site": "rotary",
+   "why": "position in the record on 16 fixed geometric planes: the encoding a standard transformer has, and the baseline every arm is read against",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 8.0,
+    "planes": 1,
+    "presence": false,
+    "spectrum": "period"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "field",
+    "params": {
+     "name": "patch_row",
+     "shift": 0
+    },
+    "version": 1
+   },
+   "inject": null,
+   "kind": "cyclic",
+   "name": "row_rot",
+   "provenance": "declared",
+   "range": 7,
+   "site": "rotary",
+   "why": "patch row as a rotation: exposes the vertical OFFSET between two patches rather than either patch's own row",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 8.0,
+    "planes": 1,
+    "presence": false,
+    "spectrum": "period"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "field",
+    "params": {
+     "name": "patch_col",
+     "shift": 0
+    },
+    "version": 1
+   },
+   "inject": null,
+   "kind": "cyclic",
+   "name": "col_rot",
+   "provenance": "declared",
+   "range": 7,
+   "site": "rotary",
+   "why": "patch column as a rotation: the horizontal offset between two patches",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 2.0,
+    "planes": 1,
+    "presence": false,
+    "spectrum": "period"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "field",
+    "params": {
+     "name": "camera",
+     "shift": 0
+    },
+    "version": 1
+   },
+   "inject": null,
+   "kind": "cyclic",
+   "name": "cam_rot",
+   "provenance": "declared",
+   "range": 1,
+   "site": "rotary",
+   "why": "which camera, as a rotation: two patches at the same angle are the same view and two at opposite angles are different views. Round 8 tested this as a table -- 'I am the wrist view' -- and it cost +0.0123 nats.",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 3.0,
+    "planes": 1,
+    "presence": false,
+    "spectrum": "period"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "field",
+    "params": {
+     "name": "modality",
+     "shift": 0
+    },
+    "version": 1
+   },
+   "inject": null,
+   "kind": "cyclic",
+   "name": "mod_rot",
+   "provenance": "declared",
+   "range": 2,
+   "site": "rotary",
+   "why": "patch / proprioception / action, as a rotation: an action token attending to proprioception is a different relationship from one attending to a patch, and only the attention logit can express that difference. As a table it cost +0.0242 nats.",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 7.0,
+    "planes": 1,
+    "presence": false,
+    "spectrum": "period"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "field",
+    "params": {
+     "name": "act_dim",
+     "shift": 0
+    },
+    "version": 1
+   },
+   "inject": null,
+   "kind": "cyclic",
+   "name": "act_rot",
+   "provenance": "declared",
+   "range": 6,
+   "site": "rotary",
+   "why": "which of the 7 action dimensions, as a rotation: 'are we the same dimension' across the action block. As a table it cost +0.0325 nats, the worst single arm of round 8.",
+   "width": 1
+  }
+ ],
+ "corpus": {
+  "block_size": 150,
+  "continuous_dim": 768,
+  "continuous_id": 320,
+  "eot": 321,
+  "files": {},
+  "format": "imprinter_extensions.libero:libero_pack",
+  "n_classes": 0,
+  "name": "libero_spatial",
+  "pack": "/mnt/ai/imprinter/packs/libero_spatial",
+  "render": "libero_patches",
+  "scored_ids": [
+   0,
+   256
+  ],
+  "scored_span": null,
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/libero_spatial",
+  "vocab_size": 322
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "name": "libero_r11_all_rot",
+ "notes": "2D patch position as two learned tables: the absolute reading.",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 200,
+  "eval_records": 2048,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0006,
+  "lr_decay_iters": 12000,
+  "lr_smoked": true,
+  "max_iters": 12000,
+  "micro_batch": 32,
+  "min_lr": 6e-05,
+  "records_per_step": 32,
+  "token_budget": 8192,
+  "warmup_iters": 200,
+  "weight_decay": 0.1
+ },
+ "task": "read"
+}

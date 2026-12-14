@@ -1,0 +1,162 @@
+{
+ "backbone": null,
+ "coordinates": [
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "EmbedAllocation",
+    "bins": null,
+    "decay": false,
+    "factored": false,
+    "hi": null,
+    "init": "zeros",
+    "lo": null,
+    "rows": 641,
+    "share_table_with": null
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "field",
+    "params": {
+     "name": "step",
+     "shift": 1
+    },
+    "version": 1
+   },
+   "inject": null,
+   "kind": "metric",
+   "name": "step",
+   "provenance": "declared",
+   "range": 640,
+   "site": "embed",
+   "why": "the sixteenth-note step of the token being predicted (paper: 0.417 -> 0.398 as sinusoids)",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "EmbedAllocation",
+    "bins": null,
+    "decay": false,
+    "factored": false,
+    "hi": null,
+    "init": "zeros",
+    "lo": null,
+    "rows": 4,
+    "share_table_with": null
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "field",
+    "params": {
+     "name": "voice",
+     "shift": 1
+    },
+    "version": 1
+   },
+   "inject": null,
+   "kind": "categorical",
+   "name": "voice",
+   "provenance": "declared",
+   "range": 3,
+   "site": "embed",
+   "why": "which of the four voices the token being predicted belongs to (paper: 0.398 -> 0.370 with the step sinusoids)",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "LogitBiasAllocation",
+    "bucket_width": 1.0,
+    "buckets": 64,
+    "decay": false,
+    "form": "rel",
+    "key_offset": 1,
+    "shared_across_layers": true
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "field",
+    "params": {
+     "name": "step",
+     "shift": 1
+    },
+    "version": 1
+   },
+   "inject": null,
+   "kind": "metric",
+   "name": "rel_step",
+   "provenance": "declared",
+   "range": null,
+   "site": "logit_bias",
+   "why": "signed step distance from the token being predicted to each token read, as a learned scalar per head per bucket: the paper's largest single effect (0.417 -> 0.357), there content-dependent",
+   "width": 1
+  }
+ ],
+ "corpus": {
+  "block_size": 2560,
+  "eot": 47,
+  "files": {},
+  "format": "imprinter_extensions.chorale:chorale_pack",
+  "name": "jsb16",
+  "pack": "/mnt/ai/imprinter/packs/jsb16",
+  "render": "voice-steps",
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/jsb16",
+  "vocab_size": 48
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "name": "jsb_all3",
+ "notes": "All three routes. The paper's 0.347 row.",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 100,
+  "eval_records": 76,
+  "eval_test_records": 77,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0008,
+  "lr_decay_iters": 2500,
+  "lr_smoked": true,
+  "max_iters": 2500,
+  "micro_batch": 8,
+  "min_lr": 8e-05,
+  "records_per_step": 8,
+  "token_budget": 8192,
+  "warmup_iters": 100,
+  "weight_decay": 0.1
+ },
+ "task": "read"
+}

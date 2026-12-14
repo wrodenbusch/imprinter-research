@@ -1,0 +1,141 @@
+{
+ "backbone": null,
+ "coordinates": [
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 6.283185307179586,
+    "planes": 16,
+    "presence": false,
+    "spectrum": "geometric"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "inject": null,
+   "kind": "metric",
+   "name": "seq",
+   "provenance": "declared",
+   "range": 199,
+   "site": "rotary",
+   "why": "token index on 16 fixed geometric planes, base 10000: the position encoding a standard transformer has",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 3.0,
+    "planes": 1,
+    "presence": false,
+    "spectrum": "period"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "inject": null,
+   "kind": "cyclic",
+   "name": "codon_rot",
+   "provenance": "declared",
+   "range": 199,
+   "site": "rotary",
+   "why": "one fixed rotary plane at period 3 -- round 6's confirmed arm, byte-identical in allocation, carried unchanged at every data size. It is the only thing held constant while the training set moves 100x.",
+   "width": 1
+  }
+ ],
+ "corpus": {
+  "block_size": 200,
+  "continuous_dim": 0,
+  "continuous_id": null,
+  "eot": 4,
+  "files": {
+   "pack/meta.json": "sha256:1a54d2829f8db4a349981525a51d1d82584d40894d5b61c1441f2f9c0056ac15",
+   "pack/phase21.npy": "sha256:7f3048efbf6569b8f05699331c321c298997056a9208b580e46562d5a7c3d375",
+   "pack/phase3.npy": "sha256:c9598451fb0c4cbbd686a76d39084c0c8d723cc98e2dd9dec24bf2b84eb930a3",
+   "pack/tok_off.npy": "sha256:3d1781bb20ff66b29b2bb1a9d9feee1f3bd8e441db7b61265a5ece6c8b3d4d79",
+   "pack/tokens.npy": "sha256:e80d6de54f203e3c5f67a6a9e3ee8e6fa3ae42ddae0b6b3e908e279278ddd930"
+  },
+  "format": "imprinter_extensions.dna:dna_coding_pack",
+  "n_classes": 0,
+  "name": "dna_coding_t3375",
+  "pack": "/mnt/ai/imprinter/packs/dna/coding_t3375",
+  "render": "nucleotides",
+  "scored_ids": null,
+  "scored_span": null,
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/dna/coding_t3375",
+  "vocab_size": 5
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "name": "dna_sub_t3375_codon_rot",
+ "notes": "Baseline, base 10000: comparable with every earlier campaign here.",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 35,
+  "eval_records": 3750,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0008,
+  "lr_decay_iters": 1400,
+  "lr_smoked": true,
+  "max_iters": 1400,
+  "micro_batch": 48,
+  "min_lr": 8e-05,
+  "records_per_step": 48,
+  "token_budget": 16384,
+  "warmup_iters": 100,
+  "weight_decay": 0.1
+ },
+ "task": "read"
+}

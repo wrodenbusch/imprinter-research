@@ -1,0 +1,30 @@
+{
+ "hypothesis": {
+  "text": "Calibration: a matched-cost meaningless period (7, coprime with the symbol period 8) does nothing measurable; the job of this family is the paired seed spread on the rf_sym8 corpus.",
+  "predicate": "mean('p7_rot vs seq') > -0.002 and mean('p7_rot vs seq') < 0.002"
+ },
+ "arms": {
+  "seq": "../../rf-r1/specs/seq.json",
+  "p7_rot": "../../rf-r1/specs/p7_rot.json"
+ },
+ "contrasts": [
+  {
+   "a": "p7_rot",
+   "b": "seq",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "p7_rot vs seq"
+  }
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "floor": "declared",
+ "parent": null,
+ "notes": "The declared floor (0.0006, copied from the DNA template) only admits this calibration family; it is not a measurement of this corpus. The search family's floor is this family's measured paired sd."
+}

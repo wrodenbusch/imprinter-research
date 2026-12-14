@@ -1,0 +1,138 @@
+{
+ "backbone": null,
+ "coordinates": [
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 6.283185307179586,
+    "planes": 16,
+    "presence": false,
+    "spectrum": "geometric"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "inject": null,
+   "kind": "metric",
+   "name": "seq",
+   "provenance": "declared",
+   "range": 199,
+   "site": "rotary",
+   "why": "token index on 16 fixed geometric planes, base 10000: the position encoding a standard transformer has",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "EmbedAllocation",
+    "bins": 3,
+    "decay": false,
+    "factored": false,
+    "hi": 3.0,
+    "init": "zeros",
+    "lo": 0.0,
+    "rows": 3,
+    "share_table_with": null
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "field",
+    "params": {
+     "name": "phase3",
+     "shift": 1
+    },
+    "version": 1
+   },
+   "inject": null,
+   "kind": "cyclic",
+   "name": "codon_emb",
+   "provenance": "declared",
+   "range": 2,
+   "site": "embed",
+   "why": "index mod 3 as a learned three-row table: the absolute form of codon phase, which the frame measurement says labels the classes in a per-sequence random order -- unless the model binds to the tag from codon statistics",
+   "width": 1
+  }
+ ],
+ "corpus": {
+  "block_size": 200,
+  "continuous_dim": 0,
+  "continuous_id": null,
+  "eot": 4,
+  "files": {
+   "pack/labels.npy": "sha256:49ef215f6ced493c267461ebf994ca0431228c8d025b6b9bfd0f7907a201295c",
+   "pack/meta.json": "sha256:cfe866aa4e092d7e78ec1fca9069ac3b10bef92e28ce18650cd8fd008d61bdd3",
+   "pack/phase21.npy": "sha256:885abed926c6ff611c7777d8465d6db39f8da0881ef74015aa804ce9015c5d59",
+   "pack/phase3.npy": "sha256:b71c16c4dee3f6dacb6ccbb47cb0ebd49263c0163c4447e44342f608e25eea7c",
+   "pack/tok_off.npy": "sha256:6d568e5ef0382c868472d252c36f859dd71b9335b08af137570c9e0b2fd05cc1",
+   "pack/tokens.npy": "sha256:61e0a5c71f2b86a7d941af152f56e65dcab5276c2c53c3b89acf20d0ac8d66e0"
+  },
+  "format": "imprinter_extensions.dna:dna_both_pack",
+  "n_classes": 2,
+  "name": "dna_both",
+  "pack": "/mnt/ai/imprinter/packs/dna/both",
+  "render": "nucleotides",
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/dna/both",
+  "vocab_size": 5
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "name": "dnacls_codon_emb",
+ "notes": "The absolute form, a null on next-token loss (-0.24 millinats, t=-0.89). Carried because the two tasks could differ: a classifier reads the whole record before deciding, so it has more opportunity to bind to a per-sequence-arbitrary tag than a next-token predictor does at any single position. If the embedding stops being a null here, THAT is the round's finding.",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 200,
+  "eval_records": 7500,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0008,
+  "lr_decay_iters": 6000,
+  "lr_smoked": true,
+  "max_iters": 6000,
+  "micro_batch": 48,
+  "min_lr": 8e-05,
+  "records_per_step": 48,
+  "token_budget": 16384,
+  "warmup_iters": 200,
+  "weight_decay": 0.1
+ },
+ "task": "classify"
+}

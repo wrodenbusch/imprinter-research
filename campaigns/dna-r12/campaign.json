@@ -1,0 +1,128 @@
+{
+ "adopt_schedule": false,
+ "agent_readable": true,
+ "allowed_backbones": [
+  "imprinter.model:gpt"
+ ],
+ "allowed_statistics": [
+  "imprinter.stats.paired:paired_t"
+ ],
+ "alt_corpora": [
+  {
+   "block_size": 66,
+   "continuous_dim": 0,
+   "continuous_id": null,
+   "eot": 64,
+   "files": {
+    "pack/helix7.npy": "sha256:7d0d6dfb061e8ce176ef4a37c1247aa2334c1d164a06b61f02292b6e14ef0b50",
+    "pack/meta.json": "sha256:f7ac6d459ca5f07abe089c2278485390b6e2baa4425a90c38f8fde5a1eecc1bb",
+    "pack/tok_off.npy": "sha256:78d2d8fa976b7ff8c4752496081c6921ca8f78760fda8f5e5ddfa386c11574af",
+    "pack/tokens.npy": "sha256:618dc1b542379e3993f490b4302f81fe962b77e2b7d1e2ec6365349b2e71cbbb"
+   },
+   "format": "imprinter.formats.fields:fields_pack",
+   "n_classes": 0,
+   "name": "dna_coding_codon",
+   "pack": "/mnt/ai/imprinter/packs/dna/coding_codon",
+   "render": "codons",
+   "scored_ids": null,
+   "scored_span": [
+    1,
+    66
+   ],
+   "source": null,
+   "source_files": {},
+   "structure": "/mnt/ai/imprinter/packs/dna/coding_codon",
+   "unit_scale": 3,
+   "vocab_size": 65
+  }
+ ],
+ "budget_gpu_hours": 20.0,
+ "component_root": "",
+ "corpus": {
+  "block_size": 200,
+  "continuous_dim": 0,
+  "continuous_id": null,
+  "eot": 4,
+  "files": {
+   "pack/meta.json": "sha256:c0d59cf885c9a9663b45fce7d8c1c23962b2474e2ac866b4e34cebb8102769e1",
+   "pack/phase21.npy": "sha256:48d28eac3b596df77916a54c58f5977719d37cf8fbd92dfe79711d7de954153d",
+   "pack/phase3.npy": "sha256:45ed852eb1ae96d45992931ce9ae48a2cc4d89e5ed116c90cb0b1732c21fb6ac",
+   "pack/tok_off.npy": "sha256:3a0ff6069a8536c8f7fc5e35b9a595b8c87073db8f34bbf7c6fb9d06f559a8be",
+   "pack/tokens.npy": "sha256:ad845295cea900e9bec61fd941e843bec6224fb8bc2b0e096038f34152d564ce"
+  },
+  "format": "imprinter_extensions.dna:dna_coding_pack",
+  "n_classes": 0,
+  "name": "dna_coding",
+  "pack": "/mnt/ai/imprinter/packs/dna/coding",
+  "render": "nucleotides",
+  "scored_ids": null,
+  "scored_span": [
+   5,
+   198
+  ],
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/dna/coding",
+  "vocab_size": 5
+ },
+ "data_licence": {
+  "attribution": "Genomic Benchmarks version 1 (Gresova et al.), Zenodo record 16605299, doi:10.5281/zenodo.16605299, CC BY 4.0. Dataset demo_coding_vs_intergenomic_seqs. Package code: Stanford/ILIAD genomic-benchmarks, MIT.",
+  "redistributable": true,
+  "spdx": "CC-BY-4.0",
+  "tags": [
+   "genomics",
+   "dna",
+   "coding-sequence",
+   "genomic-benchmarks"
+  ]
+ },
+ "data_source": "private",
+ "device": "cuda",
+ "floors": {
+  "declared": 0.1152
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "hours_by_site": {},
+ "hours_per_run": 0.12,
+ "leak_canary": {},
+ "ledger_chained": true,
+ "name": "dna-r12",
+ "notes": "SEARCH: test split never evaluated. ROUND 12 (DNA) -- DOES THE FIELD'S OWN ANSWER TO READING FRAME BEAT OURS, OR COMBINE WITH IT? Round 6's confirmed improvement (-2.35 millinats on held-out test, 5/5 seeds) rests on a novelty claim: no prior art, BECAUSE the field solves reading frame by tokenising in triplets (CodonBERT, CaLM, cdsBERT, GenSLMs, EnCodon/DeCodon). We never measured the field's solution. THE COMPARISON IS FAIR, not us-against-a-better-method: those models tokenise in triplets because their inputs are frame-aligned CDS starting at a start codon. These excerpts are NOT frame-aligned -- GC by position mod 3 is 53.85/53.89/54.01, a 0.16-point spread -- so a triplet straddles real codons two thirds of the time. The field's answer assumes data this corpus does not provide. TOKENISATION STARTS AHEAD AND IT MUST BE ACCOUNTED FOR: order-0 entropy is 1.3824 nats/base on the base stream and 1.3628 on the codon stream, because a codon token already carries its own within-triplet composition. That is ~20 millinats/base of head start, TEN TIMES round 6's whole confirmed effect. A naive comparison hands tokenisation the win on that alone. THE ONLY HONEST METRIC IS TOTAL NATS PER RECORD OVER IDENTICAL BASES. scored_span is set so both streams score EXACTLY bases 6-197 (192 bases): base span (5,198), codon span (1,66), verified by assertion in campaigns/make_round12_dna.py. Use test_nats_page / val_nats_page, NOT nats_tok -- a base token and a codon token are not the same unit and their per-token losses are not comparable. The harness REFUSES a cross-render contrast via Contrast.mask (NotImplementedError), which is why the span exists. CARRY THE PERIOD-7 CONTROL. On DNA classification a structurally meaningless period-7 rotation matched the codon period exactly (-0.03 accuracy points) on fresh seeds and the test split, so round 7 closed with no confirmed improvement. Any claim here needs that control in the same family at the same seeds. FLOOR, measured not declared: 0.0006 nats, from five seeds of the base baseline (seed sd 0.40 millinats, paired sds 0.29-0.62). Runs are ~3 minutes at 2,500 steps. ",
+ "root": "/mnt/ai/imprinter/runs/dna-r12",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 100,
+  "eval_records": 3750,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0008,
+  "lr_decay_iters": 2500,
+  "lr_smoked": true,
+  "max_iters": 2500,
+  "micro_batch": 48,
+  "min_lr": 8e-05,
+  "records_per_step": 48,
+  "token_budget": 16384,
+  "warmup_iters": 100,
+  "weight_decay": 0.1
+ },
+ "seeds_available": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "single_family": false
+}

@@ -1,0 +1,68 @@
+# Packaging for the research half: the domain extensions, plus the campaigns and findings that
+# are data rather than code. The harness itself is a dependency, not a subdirectory -- see
+# README.md, "Relationship to the tool".
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imprinter-research"
+version = "0.0.1"
+description = "Domain extensions, campaigns and findings for the imprinter harness."
+readme = "README.md"
+requires-python = ">=3.12"
+# MIT, and this licenses the CODE ONLY. Every corpus keeps its own terms, which are stricter:
+# the chorale encoding carries no stated licence and is NOT redistributable, and the ProGen2
+# weights are BSD-3-Clause. A permissive code licence does not make the data publishable -- see
+# each extension's LICENCE dict, which `imprint publish` enforces.
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# **The harness is pinned to an exact commit, and that is deliberate.** Everything in campaigns/
+# was measured against one state of the tool. An arm's id is content-addressed over the spec AND
+# the code that ran it, so a different harness commit produces different ids and the harness
+# refuses to rerun against them (the CODE_PIN refusal). A version floor here would quietly let
+# someone reproduce a number with code that never produced it.
+#
+# To develop against a local checkout of the tool instead:
+#     pip install -e ../imprinter -e '.[test]'
+dependencies = [
+    "imprinter @ git+https://github.com/wrodenbusch/imprinter.git@bf85da7635294a3d3672b1c5f0dbc3111d943804",
+    "numpy>=2.5",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+#: Data in and results out on the Hugging Face Hub. Imported inside functions only.
+hub = ["huggingface_hub>=2.2", "pyarrow>=19", "safetensors>=0.8"]
+#: The CATH extension's pack builder: P-SEA secondary structure.
+#:
+#: **This one is an exact pin while the environment deps are floors, and the difference is the
+#: rule for any future dependency.** biotite's secondary-structure assignment decides the BYTES
+#: this builder writes into the pack, so a different version produces a different corpus under
+#: the same name -- and the corpus is content-addressed, so that silently invalidates every arm
+#: id built from it. A dependency that affects output bytes is pinned exactly; one that is merely
+#: the environment gets a floor.
+cath = ["biotite==1.7.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# All of these SKIP when the thing they need is absent, which is the default on a fresh clone.
+# tests/refs.py documents the IMPRINTER_TEST_* variables that point them at your own copies.
+markers = [
+    "topos: needs the topos reference tree and the Python AST pack ($IMPRINTER_TEST_TOPOS, $IMPRINTER_TEST_PY_PACK)",
+    "gpu: needs a CUDA card; run with CUDA_VISIBLE_DEVICES set to exactly one free device",
+    "live_cache_readonly: reads an existing on-disk cache read-only, and fails if any file in it changes",
+    "qwen2: needs the Qwen2.5 checkpoint in the HF cache and the reference logits from tools/qwen2_reference.py",
+]
+
+[tool.setuptools.packages.find]
+include = ["imprinter_extensions", "imprinter_extensions.*"]
+
+[tool.setuptools.package-data]
+imprinter_extensions = ["cath/*.json", "cath/LICENSE-*.txt"]

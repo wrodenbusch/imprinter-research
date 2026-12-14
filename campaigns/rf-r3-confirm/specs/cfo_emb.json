@@ -1,0 +1,145 @@
+{
+ "backbone": null,
+ "coordinates": [
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 6.283185307179586,
+    "planes": 16,
+    "presence": false,
+    "spectrum": "geometric"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "inject": null,
+   "kind": "metric",
+   "name": "seq",
+   "provenance": "declared",
+   "range": null,
+   "site": "rotary",
+   "why": "the position encoding a standard transformer has",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "EmbedAllocation",
+    "bins": 21,
+    "decay": false,
+    "factored": false,
+    "hi": 101.0,
+    "init": "zeros",
+    "lo": -100.0,
+    "rows": 21,
+    "share_table_with": null
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "field",
+    "params": {
+     "name": "cfo_q",
+     "shift": 1
+    },
+    "version": 1
+   },
+   "inject": null,
+   "kind": "metric",
+   "name": "cfo_emb",
+   "provenance": "declared",
+   "range": 201,
+   "site": "embed",
+   "why": "the offset as an ABSOLUTE per-record value in a table: same information as cfo_rot, delivered as an address",
+   "width": 1
+  }
+ ],
+ "corpus": {
+  "block_size": 256,
+  "continuous_dim": 0,
+  "continuous_id": null,
+  "eot": 256,
+  "files": {
+   "pack/cfo_q.npy": "sha256:da9d07da51a70ea1efe592d18be081a36bba5da9d3b5e2925c01332e746ce900",
+   "pack/cfo_q_wrong.npy": "sha256:16b7ea74f6dd01ff9f0fe3eeaeb75ee41119f0cadf0bc7bcffef0b7dce834074",
+   "pack/cfo_turn.npy": "sha256:316fd29ea977d070c97f2dcf87196f9bf5d324af21430b8d56bf0b35f373dbda",
+   "pack/cfo_turn_wrong.npy": "sha256:c56eca5b897d7a29d7a22191cc6eda6db3553ffdf9365320016592b15222cf8c",
+   "pack/meta.json": "sha256:424f39ae48eb4d56bcaa0f9ae08aab3900caaf30fb2712c571c7ea53cb5b8777",
+   "pack/mod.npy": "sha256:bb6404e800449490986877201d7250ab13870e2a4da9f13761920409ebefbf11",
+   "pack/snr_q.npy": "sha256:7088942e959783191b6a3c68b0860f821bc05530595c9aed7df8e21aee232360",
+   "pack/snr_q_wrong.npy": "sha256:411d8a7d001300b2487714db2ad4e786169b3bd2225e0b280263300df89f3e97",
+   "pack/sym_phase.npy": "sha256:55068c94b285dcba46eea5af8ee3a866f61ee42bbe95ee77925a8286aacd2c37",
+   "pack/tok_off.npy": "sha256:67211e40baef6e267b03b3d7ad9e5e372b9a9c13298cb9e304b18c3c0f5a3a57",
+   "pack/tokens.npy": "sha256:d00a2d5d09dcf06368876c588bcc0ef92274c7085dce342f5351adb06863c141"
+  },
+  "format": "imprinter.formats.fields:fields_pack",
+  "n_classes": 0,
+  "name": "rf_cfo8",
+  "pack": "/mnt/ai/imprinter/packs/rf/cfo8",
+  "render": "iq16x16",
+  "scored_ids": null,
+  "scored_span": null,
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/rf/cfo8",
+  "vocab_size": 257
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "name": "rf_r3_cfo_emb",
+ "notes": "",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 100,
+  "eval_records": 5000,
+  "eval_test_records": 10000,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0008,
+  "lr_decay_iters": 2500,
+  "lr_smoked": true,
+  "max_iters": 2500,
+  "micro_batch": 48,
+  "min_lr": 8e-05,
+  "records_per_step": 48,
+  "token_budget": 16384,
+  "warmup_iters": 100,
+  "weight_decay": 0.1
+ },
+ "task": "read"
+}

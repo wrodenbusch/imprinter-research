@@ -1,0 +1,2 @@
+family_id	commit	verdict	mean	q	status	description
+687fa3e5a20d	c1caeea	True	-0.02977	2.64e-06	complete	rf-r3's confirmed result survives 4x the training (10000 steps): cfo_rot vs cfo_rot_wrong and cfo_rot vs cfo_emb both stay negative.

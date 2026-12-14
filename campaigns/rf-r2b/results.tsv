@@ -1,0 +1,2 @@
+family_id	commit	verdict	mean	q	status	description
+26f3d7e6cdde	cbd77d2	True	-0.01603	2.8e-10	complete	An estimate of symbol timing that uses information the model does not have (Oerder-Meyr over a 512-sample preamble before each record) keeps part of the true phase's gain: it beats its own within-record shuffle. Secondary, not in the predicate: the fraction of the true phase's gain it keeps, whether it beats the free relative plane, and (post hoc, per-record loss by SNR) where it stops paying.

@@ -1,0 +1,56 @@
+{
+  "block_size": 200,
+  "doi": "10.5281/zenodo.16605299",
+  "eot": 4,
+  "labels": {
+    "both": {
+      "files": {
+        "pack/labels.npy": "sha256:49ef215f6ced493c267461ebf994ca0431228c8d025b6b9bfd0f7907a201295c",
+        "pack/meta.json": "sha256:cfe866aa4e092d7e78ec1fca9069ac3b10bef92e28ce18650cd8fd008d61bdd3",
+        "pack/phase21.npy": "sha256:885abed926c6ff611c7777d8465d6db39f8da0881ef74015aa804ce9015c5d59",
+        "pack/phase3.npy": "sha256:b71c16c4dee3f6dacb6ccbb47cb0ebd49263c0163c4447e44342f608e25eea7c",
+        "pack/tok_off.npy": "sha256:6d568e5ef0382c868472d252c36f859dd71b9335b08af137570c9e0b2fd05cc1",
+        "pack/tokens.npy": "sha256:61e0a5c71f2b86a7d941af152f56e65dcab5276c2c53c3b89acf20d0ac8d66e0"
+      },
+      "n_records": 100000,
+      "n_test": 25000,
+      "n_tokens": 20000000,
+      "n_train": 67500,
+      "n_val": 7500
+    },
+    "coding": {
+      "files": {
+        "pack/meta.json": "sha256:c0d59cf885c9a9663b45fce7d8c1c23962b2474e2ac866b4e34cebb8102769e1",
+        "pack/phase21.npy": "sha256:48d28eac3b596df77916a54c58f5977719d37cf8fbd92dfe79711d7de954153d",
+        "pack/phase3.npy": "sha256:45ed852eb1ae96d45992931ce9ae48a2cc4d89e5ed116c90cb0b1732c21fb6ac",
+        "pack/tok_off.npy": "sha256:3a0ff6069a8536c8f7fc5e35b9a595b8c87073db8f34bbf7c6fb9d06f559a8be",
+        "pack/tokens.npy": "sha256:ad845295cea900e9bec61fd941e843bec6224fb8bc2b0e096038f34152d564ce"
+      },
+      "n_records": 50000,
+      "n_test": 12500,
+      "n_tokens": 10000000,
+      "n_train": 33750,
+      "n_val": 3750
+    },
+    "intergenomic": {
+      "files": {
+        "pack/meta.json": "sha256:7eaf92877eff972fafb2deb58ab3eef427889a614312403a834193bc8d874d6d",
+        "pack/phase21.npy": "sha256:48d28eac3b596df77916a54c58f5977719d37cf8fbd92dfe79711d7de954153d",
+        "pack/phase3.npy": "sha256:45ed852eb1ae96d45992931ce9ae48a2cc4d89e5ed116c90cb0b1732c21fb6ac",
+        "pack/tok_off.npy": "sha256:3a0ff6069a8536c8f7fc5e35b9a595b8c87073db8f34bbf7c6fb9d06f559a8be",
+        "pack/tokens.npy": "sha256:c8e19b04da08611171becafed421328af956c0ab470323f76ecefe0e46aa8a63"
+      },
+      "n_records": 50000,
+      "n_test": 12500,
+      "n_tokens": 10000000,
+      "n_train": 33750,
+      "n_val": 3750
+    }
+  },
+  "source": "https://zenodo.org/records/16605299",
+  "source_files": {
+    "demo_coding_vs_intergenomic_seqs_test.csv.gz": "sha256:283b5f1c76a46df05ccab4edc102faa35fe22c755bf69b6efa9525b92cd06e3b",
+    "demo_coding_vs_intergenomic_seqs_train.csv.gz": "sha256:0c45fe6441d6686a6cfcb6c38dda6dfca8ba0b7ed73fc34a18424f3d3502563d"
+  },
+  "vocab_size": 5
+}

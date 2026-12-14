@@ -1,0 +1,61 @@
+{
+ "hypothesis": {
+  "text": "Antenna steering: one rotary plane over the accumulated steering phase beats the SAME per-sample phase added as a 256-bin embedding table (identical information, additive route). Fresh seeds 50-59, test split, best validation.",
+  "predicate": "mean('steer_rot vs phase_emb') < 0 and q('steer_rot vs phase_emb') < 0.05"
+ },
+ "arms": {
+  "seq": "../specs/seq.json",
+  "steer_rot": "../specs/steer_rot.json",
+  "phase_emb": "../specs/phase_emb.json",
+  "phase_emb_wrong": "../specs/phase_emb_wrong.json"
+ },
+ "contrasts": [
+  {
+   "a": "steer_rot",
+   "b": "phase_emb",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "steer_rot vs phase_emb"
+  },
+  {
+   "a": "phase_emb",
+   "b": "phase_emb_wrong",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "phase_emb vs phase_emb_wrong"
+  },
+  {
+   "a": "steer_rot",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "steer_rot vs seq"
+  },
+  {
+   "a": "phase_emb",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "phase_emb vs seq"
+  }
+ ],
+ "seeds": [
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59
+ ],
+ "floor": "declared",
+ "parent": null,
+ "notes": "Phase-route test; see campaigns/rf/make_rf_phase.py."
+}

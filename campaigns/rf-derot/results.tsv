@@ -1,0 +1,2 @@
+family_id	commit	verdict	mean	q	status	description
+602671a9eeaa	16cbdce	True	+0.00048	0.129	complete	Reference: with the known carrier offset removed before quantising, the offset rotation has nothing left to align, so the rotary plane adds nothing over position alone. Fresh seeds 50-59, test split, best validation. Losses are compared with rf-phase-cfo by seed, outside the harness.

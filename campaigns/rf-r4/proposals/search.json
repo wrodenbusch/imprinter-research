@@ -1,0 +1,103 @@
+{
+ "hypothesis": {
+  "text": "On a real 2-D grid (OFDM resource grid, raster order), both halves of grid position are real: axial rotary on (symbol, subcarrier) with 16 planes per axis beats its within-record shuffle, AND row/column tables beat theirs. Written expectation from round 1, not in the predicate: the tables subsume the rotary (both = grid_emb), so grid_emb <= axial.",
+  "predicate": "mean('axial vs axial_shuf') < 0 and q('axial vs axial_shuf') < 0.05 and mean('grid_emb vs grid_emb_shuf') < 0 and q('grid_emb vs grid_emb_shuf') < 0.05"
+ },
+ "arms": {
+  "seq": "../specs/seq.json",
+  "axial": "../specs/axial.json",
+  "axial_shuf": "../specs/axial_shuf.json",
+  "grid_emb": "../specs/grid_emb.json",
+  "grid_emb_shuf": "../specs/grid_emb_shuf.json",
+  "both": "../specs/both.json"
+ },
+ "contrasts": [
+  {
+   "a": "axial",
+   "b": "axial_shuf",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "axial vs axial_shuf"
+  },
+  {
+   "a": "grid_emb",
+   "b": "grid_emb_shuf",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "grid_emb vs grid_emb_shuf"
+  },
+  {
+   "a": "axial",
+   "b": "grid_emb",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "axial vs grid_emb"
+  },
+  {
+   "a": "both",
+   "b": "axial",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "both vs axial"
+  },
+  {
+   "a": "both",
+   "b": "grid_emb",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "both vs grid_emb"
+  },
+  {
+   "a": "axial",
+   "b": "seq",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "axial vs seq"
+  },
+  {
+   "a": "grid_emb",
+   "b": "seq",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "grid_emb vs seq"
+  },
+  {
+   "a": "axial_shuf",
+   "b": "seq",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "axial_shuf vs seq"
+  },
+  {
+   "a": "grid_emb_shuf",
+   "b": "seq",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "grid_emb_shuf vs seq"
+  }
+ ],
+ "seeds": [
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "floor": "declared",
+ "parent": null,
+ "notes": "Fixes the cifar round's under-provisioning (one rotary plane per axis)."
+}

@@ -1,0 +1,100 @@
+{
+ "backbone": null,
+ "coordinates": [
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 6.283185307179586,
+    "planes": 16,
+    "presence": false,
+    "spectrum": "geometric"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_prefix",
+    "parser": "identity",
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "inject": null,
+   "kind": "metric",
+   "name": "seq",
+   "provenance": "declared",
+   "range": null,
+   "site": "rotary",
+   "why": "topos rope_seq: the token index on 16 geometric planes, the baseline every arm shares",
+   "width": 1
+  }
+ ],
+ "corpus": {
+  "block_size": 2048,
+  "eot": 50256,
+  "files": {
+   "pack/meta.json": "sha256:7657e804981abe0027524c2bdc0a337c62eabc1b51d045406683a20cdb8589dc",
+   "pack/page_ids.json": "sha256:fbd7d24319dbd5cf1aa409f19e85ca1e89293c1f68c0fdc3ad8ef687c55e3470",
+   "pack/tok_off.npy": "sha256:3015cad0fbb2c3f359954a58d4a876518a4ccf7f3949d9d280ef65a977eec30a",
+   "pack/tokens.npy": "sha256:d3462d8bcd9b1f289972c7039959dcf1b84274cfebf6f1e468235d00841c6167",
+   "structure/manifest.json": "sha256:a58e78454474c0b0b2095739f8207a7b45778d2e558c5eb7a01f3ff85baa23ec",
+   "structure/node_off.npy": "sha256:4ac35ce84b8c9be5a9b1f82fe013508d557e62eba2241de0f8f5fc6bb8216e44",
+   "structure/node_path.npy": "sha256:5f7d6f72af79eeeb37b397e959c2cd1a7ea615efdbae7c78d8a0b4daaa1289fd",
+   "structure/tok_node.npy": "sha256:7bc491f5b0e9247380c968f978408ee8587fa71c8947c1a4180c8ecda2c83b4e",
+   "structure/tok_within.npy": "sha256:0973e824344f1696c012bce89b98300ef4dd3bec07fdc91d1bb0cf28f329b493"
+  },
+  "format": null,
+  "name": "web",
+  "pack": "/mnt/ai/packs/web_whole_b2048",
+  "render": "text",
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/packs/web_whole_b2048_dompath",
+  "vocab_size": 50304
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 256,
+  "n_head": 2,
+  "n_layer": 6
+ },
+ "name": "webc_seq",
+ "notes": "Port of topos-release/config/webc_seq.py.",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 469,
+  "eval_records": 1024,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "all",
+  "learning_rate": 0.0012,
+  "lr_decay_iters": 9375,
+  "lr_smoked": true,
+  "max_iters": 9375,
+  "micro_batch": 2,
+  "min_lr": 0.00012,
+  "records_per_step": 32,
+  "token_budget": 8192,
+  "warmup_iters": 188,
+  "weight_decay": 0.1
+ },
+ "task": "read"
+}

@@ -1,0 +1,92 @@
+{
+ "adopt_schedule": true,
+ "agent_readable": true,
+ "allowed_backbones": [
+  "imprinter.model:gpt"
+ ],
+ "allowed_statistics": [
+  "imprinter.stats.paired:paired_t"
+ ],
+ "budget_gpu_hours": 20.0,
+ "component_root": "../libero-r9",
+ "corpus": {
+  "block_size": 150,
+  "continuous_dim": 768,
+  "continuous_id": 320,
+  "eot": 321,
+  "files": {},
+  "format": "imprinter_extensions.libero:libero_pack",
+  "n_classes": 0,
+  "name": "libero_spatial",
+  "pack": "/mnt/ai/imprinter/packs/libero_spatial",
+  "render": "libero_patches",
+  "scored_ids": [
+   0,
+   256
+  ],
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/libero_spatial",
+  "vocab_size": 322
+ },
+ "data_licence": {
+  "attribution": "LIBERO (Liu et al., 2023), suite libero_spatial, MIT licence. Demonstrations as distributed with the libero package.",
+  "redistributable": false,
+  "spdx": "MIT",
+  "tags": [
+   "robotics",
+   "manipulation",
+   "vla",
+   "libero"
+  ]
+ },
+ "data_source": "private",
+ "device": "cuda",
+ "floors": {
+  "declared": 0.01
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "hours_by_site": {},
+ "hours_per_run": 0.2,
+ "leak_canary": {},
+ "ledger_chained": true,
+ "name": "libero-r9-confirm",
+ "notes": "CONFIRM: one family, fresh seeds 5-9, held-out EPISODES, test split evaluated. ROUND 9 (LIBERO) -- IS 2D PATCH POSITION ACTUALLY TWO-DIMENSIONAL? Round eight found exactly one thing that helps (row and column as two tables, -0.0235 nats, 3/3 seeds) and found that which-camera, which-action-dimension, block structure and every combination HURT. This round asks the one question that follows. Two 8-row tables express a row effect PLUS a column effect -- additive marginals. One 64-cell JOINT table expresses 'this specific patch location', which is what 2D identity means. If joint beats marginals the model needs genuine 2D position; if not, two 1-D coordinates were the whole effect and calling it two-dimensional was generous. FIVE seeds, not three, because round eight left table-versus-rotation unresolved at three (-0.008, 1/3). And a SHUFFLED joint table, the control round eight lacked, so the gain can be separated from the parameters the table brings. Only the 7 action positions are scored, so val_nats_tok is nats per predicted action. Splits are by EPISODE. Coordinates read at shift=0. A rotary coordinate over a partially-absent field must set presence=False: it costs 6x the step time and changes nothing (596ms vs 98ms, identical loss to 4 decimal places).",
+ "root": "/mnt/ai/imprinter/runs/libero-r9-confirm",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 200,
+  "eval_records": 2048,
+  "eval_test_records": 6269,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0006,
+  "lr_decay_iters": 6000,
+  "lr_smoked": true,
+  "max_iters": 6000,
+  "micro_batch": 32,
+  "min_lr": 6e-05,
+  "records_per_step": 32,
+  "token_budget": 8192,
+  "warmup_iters": 200,
+  "weight_decay": 0.1
+ },
+ "seeds_available": [
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "single_family": true
+}

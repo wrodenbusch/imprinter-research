@@ -1,0 +1,61 @@
+{
+ "hypothesis": {
+  "text": "Antenna steering phase delivered as one rotary plane over the accumulated steering phase beats the SAME angle as element + angle tables with one angle row per whole degree (121 rows, identical information). Confirmation standard: fresh seeds 50-59, test split read at best validation.",
+  "predicate": "mean('steer_rot vs steer_add121') < 0 and q('steer_rot vs steer_add121') < 0.05"
+ },
+ "arms": {
+  "steer_rot": "../specs/steer_rot.json",
+  "steer_add121": "../specs/steer_add121.json",
+  "steer_add121_wrong": "../specs/steer_add121_wrong.json",
+  "steer_add": "../specs/steer_add.json"
+ },
+ "contrasts": [
+  {
+   "a": "steer_rot",
+   "b": "steer_add121",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "steer_rot vs steer_add121"
+  },
+  {
+   "a": "steer_add121",
+   "b": "steer_add121_wrong",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "steer_add121 vs steer_add121_wrong"
+  },
+  {
+   "a": "steer_add121",
+   "b": "steer_add",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "steer_add121 vs steer_add"
+  },
+  {
+   "a": "steer_rot",
+   "b": "steer_add",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "steer_rot vs steer_add"
+  }
+ ],
+ "seeds": [
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59
+ ],
+ "floor": "declared",
+ "parent": null,
+ "notes": "Full-resolution rerun of rounds 3/5's route contrast; see campaigns/rf/make_rf_fullres.py."
+}

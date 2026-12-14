@@ -1,0 +1,56 @@
+{
+ "hypothesis": {
+  "text": "cifar-position family 1, the whole ladder at five seeds on CIFAR-10 as 1,024-token raster pixel sequences (16 grey levels, vocab 17). Four arms. `none` carries NO position coordinate at all. `base` adds the token index on 16 fixed geometric rotary planes (base 10000, learned=False) -- the position encoding a standard transformer has -- and is the baseline the 0.00155 floor was measured on. `abs_grid` keeps `base` and adds the pixel's row and column as two learned 32-row zero-init embedding tables (the paper's APE analogue). `rot_axial` keeps `base` and adds row and column as ONE fixed rotary plane each at period 32 (the paper's RoPE-Axial analogue). Read at the FINAL step on val_nats_tok: two schedule probes put the best validation milestone one grid step from the last at both 4,000 and 12,000 steps, so this is a DESCENDING corpus and RULES.md's trajectory-shape rule says read the final step. THIS FAMILY DELIVERS TWO THINGS AND NEITHER IS RoPE-ViT's CLAIM. (1) `none vs base` is NoPE versus 1-D rotary on a CAUSAL pixel model -- NOT ViT's Table 8, because ViT is a bidirectional encoder where removing position makes the model permutation-invariant over patches, while a causal transformer recovers position from the attention mask (arXiv 2203.16634, 2305.13571, 2501.00073 find NoPE competitive but slower to converge). So it is a CONVERGENCE-SPEED result and a LOWER BOUND at 4,000 steps: the loss still drops 0.0084 over the last 1,000 steps, about 7.6 seed-sd. Its contrast runs the other way from every other family in this project -- a=none, b=base, predicate mean > 0, because `none` is WORSE. (2) `rot_axial vs abs_grid` is a REDUNDANCY check between two 2-D deliveries of the same row and column information at native resolution, scored arm-against-arm so the shared `base` cancels. It is NOT a reproduction of RoPE-ViT's native-resolution near-tie: `rot_axial` is UNDER-PROVISIONED against the paper at one period-32 plane per axis where RoPE-ViT uses roughly head_dim/2 per axis with a geometric spectrum, and one plane is a single cosine of delta-row that cannot sharply express 'directly above', so if `rot_axial` loses the first explanation is the plane budget. This family DOES NOT establish the precondition for a resolution-transfer round: `seq` is in every arm and would be misaligned at another grid size (at 16x16 'above' is delta-seq -16 where the 16 geometric planes were trained with it at -32), so a transfer round would need `seq` dropped from every arm. `abs_norm` is excluded from this and every family here: at 32x32 a 32-bin embedding over 32 distinct integers is a 32-row lookup whatever the integers are labelled, so it bins identically to `abs_grid` for all 32 rows and a contrast between them would measure kernel non-determinism. Floor 0.00155, pooled, measured from five `base` seeds at THIS schedule read at the FINAL step, baseline 1.00177 with seed sd 0.00110; at 5 paired seeds the pinned floor resolves 0.00193 and CANNOT resolve anything smaller. The floor rests on five seeds, whose sd has a 95% interval of [0.6x, 2.9x] -- so it could be as high as 0.0045 -- and every MDE quoted in notes.md is RECOMPUTED from this family's own paired spread per contrast; the pin is the entry threshold and the pre-registered equivalence band only. No capacity control is run: `none`, `base` and `rot_axial` carry ZERO trainable imprinter parameters (fixed rotary planes; the `step` tensor is a Parameter with requires_grad=False, imprinter/sites/rotary.py:122), so there is no capacity to match or to empty, and round 6's five rotary 'shuffled' nulls were damaged baselines rather than capacity controls. `abs_grid` is the one arm bearing capacity -- two 32-row tables -- and its parameter count is read from this family's own accept report, not from the brief.",
+  "predicate": "mean('none vs base') > 0 and q('none vs base') < 0.05 and mean('rot_axial vs abs_grid') > -0.00193 and mean('rot_axial vs abs_grid') < 0.00193"
+ },
+ "arms": {
+  "none": "../specs/none.json",
+  "base": "../specs/base.json",
+  "abs_grid": "../specs/abs_grid.json",
+  "rot_axial": "../specs/rot_axial.json"
+ },
+ "contrasts": [
+  {
+   "a": "none",
+   "b": "base",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "final",
+   "label": "none vs base"
+  },
+  {
+   "a": "rot_axial",
+   "b": "abs_grid",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "final",
+   "label": "rot_axial vs abs_grid"
+  },
+  {
+   "a": "abs_grid",
+   "b": "base",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "final",
+   "label": "abs_grid vs base"
+  },
+  {
+   "a": "rot_axial",
+   "b": "base",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "final",
+   "label": "rot_axial vs base"
+  }
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "floor": "pooled:cifar32",
+ "parent": null,
+ "notes": "Family 1 of the cifar-position round: the whole four-arm ladder at five seeds, twenty runs, about 95 minutes on one card. Five seeds and not three because the contrast the round actually carries, `rot_axial - abs_grid`, is the SMALL one and a three-seed paired sd is a two-degree-of-freedom estimate; this project has twice had a five-seed floor come in 2.2x low. The ladder is only readable whole, and `none vs base` is the cheapest large result in the project. FOUR CONTRASTS, all declared before any run started, Benjamini-Hochberg corrected within the family. The predicate's equivalence band on `rot_axial vs abs_grid` is +/-0.00193, the PINNED floor's MDE at 5 seeds, fixed here before the run because a band taken from the family's own spread would be circular; the per-contrast MDE recomputed from this family's own paired differences is reported in notes.md beside it, and an 'equal' reading is only as good as that recomputed number. `abs_grid vs base` and `rot_axial vs base` are declared because the ladder is read whole and they cost no extra compute -- they say whether a 2-D coordinate adds anything over the 1-D one at all, which is what makes the redundancy check worth reading. Read at the FINAL step (at='final'): descending corpus, trajectory-shape rule, and 4,000 steps is a BUDGET choice, so every number here is a schedule-conditional LOWER BOUND."
+}

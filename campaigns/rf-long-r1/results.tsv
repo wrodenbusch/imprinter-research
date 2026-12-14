@@ -1,0 +1,2 @@
+family_id	commit	verdict	mean	q	status	description
+64db7927f1df	c1caeea	True	-0.02629	0.000102	complete	rf-r1's confirmed result survives 4x the training (10000 steps): phase_emb vs phase_emb_shuf and p8_rot vs p7_rot both stay negative.

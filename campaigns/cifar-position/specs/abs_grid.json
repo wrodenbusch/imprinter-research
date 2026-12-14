@@ -1,0 +1,180 @@
+{
+ "backbone": null,
+ "coordinates": [
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 6.283185307179586,
+    "planes": 16,
+    "presence": false,
+    "spectrum": "geometric"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "inject": null,
+   "kind": "metric",
+   "name": "seq",
+   "provenance": "declared",
+   "range": 199,
+   "site": "rotary",
+   "why": "token index on 16 fixed geometric planes, base 10000: the position encoding a standard transformer has",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "EmbedAllocation",
+    "bins": 32,
+    "decay": false,
+    "factored": false,
+    "hi": 32.0,
+    "init": "zeros",
+    "lo": 0.0,
+    "rows": 32,
+    "share_table_with": null
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "field",
+    "params": {
+     "name": "row",
+     "shift": 0
+    },
+    "version": 1
+   },
+   "inject": null,
+   "kind": "ordinal",
+   "name": "row_grid",
+   "provenance": "declared",
+   "range": 31,
+   "site": "embed",
+   "why": "the pixel's row as a learned 32-row table -- the paper's APE, and undefined at any grid size it did not see",
+   "width": 1
+  },
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "EmbedAllocation",
+    "bins": 32,
+    "decay": false,
+    "factored": false,
+    "hi": 32.0,
+    "init": "zeros",
+    "lo": 0.0,
+    "rows": 32,
+    "share_table_with": null
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "field",
+    "params": {
+     "name": "col",
+     "shift": 0
+    },
+    "version": 1
+   },
+   "inject": null,
+   "kind": "ordinal",
+   "name": "col_grid",
+   "provenance": "declared",
+   "range": 31,
+   "site": "embed",
+   "why": "the pixel's column as a learned 32-row table",
+   "width": 1
+  }
+ ],
+ "corpus": {
+  "block_size": 1024,
+  "continuous_dim": 0,
+  "continuous_id": null,
+  "eot": 16,
+  "files": {
+   "pack/col.npy": "sha256:b42c93ae9bf43335716918b23264c2c4a8ff2d04ab3b826063dd9f92e24bd29b",
+   "pack/coln.npy": "sha256:3cc876ed04bdfccc0cf08a2f99a4ae0b3e7ef286548067a9055dd4ede4712a86",
+   "pack/label.npy": "sha256:89e28610a353da8e79cdfdae35b5605ecbfa7c7c356bb9b3ca486e4096ac200d",
+   "pack/meta.json": "sha256:d8b723cc45057d7260247b754be9e4e8c1c4e69ac7572995c311fd6522f79065",
+   "pack/row.npy": "sha256:928367b2dc546f2a3774a01498d6193e0538ec3dcf6c7f17fdf34200c0e390e0",
+   "pack/rown.npy": "sha256:5707091516deb0b9ff2c5264b6af3dab168ce4e67496c56a736c77792d1c9a49",
+   "pack/tok_off.npy": "sha256:a029398c6f38d94a62e8024ba3a8debe59199850fe3bf1d1e6354b5d2305a2b7",
+   "pack/tokens.npy": "sha256:a7a1d02edf075b8d8c9b9726afb39839a647eb2d2211ec359b5940dfb4a043c9"
+  },
+  "format": "imprinter.formats.fields:fields_pack",
+  "n_classes": 0,
+  "name": "cifar32",
+  "pack": "/mnt/ai/imprinter/packs/cifar32",
+  "render": "raster-pixels-grayscale",
+  "scored_ids": null,
+  "scored_span": null,
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/cifar32",
+  "vocab_size": 17
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "name": "cifar_abs_grid",
+ "notes": "Baseline, base 10000: comparable with every earlier campaign here.",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 100,
+  "eval_records": 512,
+  "eval_test_records": 0,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0008,
+  "lr_decay_iters": 4000,
+  "lr_smoked": true,
+  "max_iters": 4000,
+  "micro_batch": 4,
+  "min_lr": 8e-05,
+  "records_per_step": 8,
+  "token_budget": 8192,
+  "warmup_iters": 100,
+  "weight_decay": 0.1
+ },
+ "task": "read"
+}

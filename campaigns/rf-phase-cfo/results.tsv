@@ -1,0 +1,2 @@
+family_id	commit	verdict	mean	q	status	description
+94029d5474a3	16cbdce	False	+0.00347	0.011	complete	Carrier offset: one rotary plane over the accumulated phase beats the SAME per-sample phase added as a 256-bin embedding table (identical information, additive route). Fresh seeds 50-59, test split, best validation.

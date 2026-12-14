@@ -1,0 +1,105 @@
+{
+ "backbone": null,
+ "coordinates": [
+  {
+   "acknowledge": [],
+   "allocation": {
+    "_type": "RotaryAllocation",
+    "base": 10000.0,
+    "base_step": 0.31622776601683805,
+    "decay": false,
+    "harmonics": [],
+    "heads": null,
+    "ladder_ratio": 16.0,
+    "layers": null,
+    "learned": false,
+    "offset_on": null,
+    "period": 6.283185307179586,
+    "planes": 16,
+    "presence": false,
+    "spectrum": "geometric"
+   },
+   "at_inference": {
+    "estimator": null,
+    "estimator_accuracy": null,
+    "mode": "from_source",
+    "parser": null,
+    "withhold_frac": 0.0
+   },
+   "extract": {
+    "fn": null,
+    "name": "seq",
+    "params": {},
+    "version": 1
+   },
+   "inject": null,
+   "kind": "metric",
+   "name": "seq",
+   "provenance": "declared",
+   "range": null,
+   "site": "rotary",
+   "why": "the position encoding a standard transformer has",
+   "width": 1
+  }
+ ],
+ "corpus": {
+  "block_size": 256,
+  "continuous_dim": 0,
+  "continuous_id": null,
+  "eot": 256,
+  "files": {
+   "pack/angle_q.npy": "sha256:d722b207a3fb490207a6f3438c1167cb688a73f3afe98ecdb62c30d9cb9db253",
+   "pack/angle_q_wrong.npy": "sha256:a9a781f2a42d18bb974e919c87744f72174ca52bf354e60bf368524c1347a21c",
+   "pack/array_turn.npy": "sha256:2c46b9acd0b87ba2892b79332137cb7e0c3b1ff0c4b5755ef1424f8e6a0b9da7",
+   "pack/array_turn_wrong.npy": "sha256:54cae2b49bae236f2f35d2e3e801512ece99144d15bfdaa1d4af4fe0b67c9c4a",
+   "pack/elem.npy": "sha256:73eab3ea1f3a1d7f93ff5542e5dd2541b7ed6dd44055a707ba14963ac0790c73",
+   "pack/meta.json": "sha256:d91cedd15d5a643d7ab6ac9df122e03721155ce0bd596efdee9a23a03e76eec2",
+   "pack/snr_q.npy": "sha256:58914f2e259dae445e24eeda6b938c0125e45bfd14eaa2a91595ffa7b5277385",
+   "pack/tok_off.npy": "sha256:67211e40baef6e267b03b3d7ad9e5e372b9a9c13298cb9e304b18c3c0f5a3a57",
+   "pack/tokens.npy": "sha256:f3be595f617e3e5ad78613206600e24850ce2cfee82476e6e659f7987cc7844c"
+  },
+  "format": "imprinter.formats.fields:fields_pack",
+  "n_classes": 0,
+  "name": "rf_ula8",
+  "pack": "/mnt/ai/imprinter/packs/rf/ula8",
+  "render": "ula_iq16x16",
+  "scored_ids": null,
+  "scored_span": null,
+  "source": null,
+  "source_files": {},
+  "structure": "/mnt/ai/imprinter/packs/rf/ula8",
+  "vocab_size": 257
+ },
+ "geometry": {
+  "bias": false,
+  "dropout": 0.0,
+  "n_embd": 384,
+  "n_head": 4,
+  "n_layer": 8
+ },
+ "name": "rf_phase_array_seq",
+ "notes": "",
+ "schedule": {
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "compile": false,
+  "eval_interval": 100,
+  "eval_records": 5000,
+  "eval_test_records": 10000,
+  "grad_clip": 1.0,
+  "keep_checkpoints": "best",
+  "learning_rate": 0.0008,
+  "lr_decay_iters": 2500,
+  "lr_smoked": true,
+  "max_iters": 2500,
+  "micro_batch": 48,
+  "min_lr": 8e-05,
+  "records_per_step": 48,
+  "token_budget": 16384,
+  "warmup_iters": 100,
+  "weight_decay": 0.1
+ },
+ "task": "read"
+}

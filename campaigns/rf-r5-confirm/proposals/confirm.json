@@ -1,0 +1,95 @@
+{
+ "hypothesis": {
+  "text": "CONFIRMATION of the search family's predicate on fresh seeds 20-29, read on the TEST split (selected at best validation). Across an antenna array the per-element phase difference is physically a rotation, so delivering the steering phase as one rotary plane beats the same ramp at another record's angle, AND beats the same information added in as element-position and angle tables (the UWB paper's route).",
+  "predicate": "mean('steer_rot vs steer_rot_wrong') < 0 and q('steer_rot vs steer_rot_wrong') < 0.05 and mean('steer_rot vs steer_add') < 0 and q('steer_rot vs steer_add') < 0.05"
+ },
+ "arms": {
+  "seq": "../specs/seq.json",
+  "steer_rot": "../specs/steer_rot.json",
+  "steer_rot_wrong": "../specs/steer_rot_wrong.json",
+  "steer_add": "../specs/steer_add.json",
+  "steer_add_wrong": "../specs/steer_add_wrong.json",
+  "elem_emb": "../specs/elem_emb.json"
+ },
+ "contrasts": [
+  {
+   "a": "steer_rot",
+   "b": "steer_rot_wrong",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "steer_rot vs steer_rot_wrong"
+  },
+  {
+   "a": "steer_rot",
+   "b": "steer_add",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "steer_rot vs steer_add"
+  },
+  {
+   "a": "steer_add",
+   "b": "steer_add_wrong",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "steer_add vs steer_add_wrong"
+  },
+  {
+   "a": "steer_add_wrong",
+   "b": "elem_emb",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "steer_add_wrong vs elem_emb"
+  },
+  {
+   "a": "steer_rot",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "steer_rot vs seq"
+  },
+  {
+   "a": "steer_rot_wrong",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "steer_rot_wrong vs seq"
+  },
+  {
+   "a": "steer_add",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "steer_add vs seq"
+  },
+  {
+   "a": "elem_emb",
+   "b": "seq",
+   "metric": "test_nats_tok",
+   "split": "test",
+   "at": "best_val",
+   "label": "elem_emb vs seq"
+  }
+ ],
+ "seeds": [
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29
+ ],
+ "floor": "declared",
+ "parent": null,
+ "notes": "Confirms campaign rf-r5's search family (predicate True on validation, seeds 10-19). Same specs, same predicate, test split."
+}

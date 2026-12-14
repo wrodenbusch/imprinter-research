@@ -1,0 +1,40 @@
+{
+ "hypothesis": {
+  "text": "rf-r1's confirmed result survives 4x the training (10000 steps): phase_emb vs phase_emb_shuf and p8_rot vs p7_rot both stay negative.",
+  "predicate": "mean('phase_emb vs phase_emb_shuf') < 0 and q('phase_emb vs phase_emb_shuf') < 0.05 and mean('p8_rot vs p7_rot') < 0 and q('p8_rot vs p7_rot') < 0.05"
+ },
+ "arms": {
+  "phase_emb": "../specs/phase_emb.json",
+  "phase_emb_shuf": "../specs/phase_emb_shuf.json",
+  "p8_rot": "../specs/p8_rot.json",
+  "p7_rot": "../specs/p7_rot.json"
+ },
+ "contrasts": [
+  {
+   "a": "phase_emb",
+   "b": "phase_emb_shuf",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "phase_emb vs phase_emb_shuf"
+  },
+  {
+   "a": "p8_rot",
+   "b": "p7_rot",
+   "metric": "val_nats_tok",
+   "split": "val",
+   "at": "best_val",
+   "label": "p8_rot vs p7_rot"
+  }
+ ],
+ "seeds": [
+  30,
+  31,
+  32,
+  33,
+  34
+ ],
+ "floor": "declared",
+ "parent": null,
+ "notes": "The size matters as much as the sign: compare each mean with the 2,500-step confirmation (r1: -45.4 and -5.2; r3: -23.3 and -8.2 millinats)."
+}

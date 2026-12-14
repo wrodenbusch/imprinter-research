@@ -1,0 +1,2 @@
+family_id	commit	verdict	mean	q	status	description
+1ab7085a9716	283702c	True	-0.04011	1.49e-09	complete	CONFIRMATION of the search family's predicate on fresh seeds 20-29, read on the TEST split (selected at best validation). Across an antenna array the per-element phase difference is physically a rotation, so delivering the steering phase as one rotary plane beats the same ramp at another record's angle, AND beats the same information added in as element-position and angle tables (the UWB paper's route).

@@ -1,0 +1,2 @@
+family_id	commit	verdict	mean	q	status	description
+b20352b7fb84	16cbdce	False	-0.00040	0.813	complete	Antenna steering: one rotary plane over the accumulated steering phase beats the SAME per-sample phase added as a 256-bin embedding table (identical information, additive route). Fresh seeds 50-59, test split, best validation.

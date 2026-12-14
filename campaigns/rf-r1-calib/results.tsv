@@ -1,0 +1,2 @@
+family_id	commit	verdict	mean	q	status	description
+50ab32f5ec0d	b3ad1dd	False	-0.00308	0.00587	complete	Calibration: a matched-cost meaningless period (7, coprime with the symbol period 8) does nothing measurable; the job of this family is the paired seed spread on the rf_sym8 corpus.
